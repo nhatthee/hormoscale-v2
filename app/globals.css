@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ------------------------------------------------------------------
+   Hero — subtle atmospheric depth
+------------------------------------------------------------------ */
+
+@keyframes heroAtmosphereDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.52;
+  }
+  50% {
+    transform: translate3d(-16px, 12px, 0) scale(1.02);
+    opacity: 0.62;
+  }
+}
+
+@keyframes heroHazeBreath {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translate3d(10px, -8px, 0) scale(1.03);
+    opacity: 0.5;
+  }
+}
+
+@keyframes heroDepthFog {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(-8px, 6px, 0) scale(1.04);
+    opacity: 0.48;
+  }
+}
+
+@keyframes heroReflectionDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-52deg);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(3.5%, 0, 0) rotate(-52deg);
+    opacity: 0.38;
+  }
+}
+
+@keyframes heroReflectionDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(38deg);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(-3%, 0, 0) rotate(38deg);
+    opacity: 0.34;
+  }
+}
+
+@keyframes heroReflectionDriftC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-34deg);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(2.5%, 0, 0) rotate(-34deg);
+    opacity: 0.32;
+  }
+}
+
+@keyframes heroAtmosphereDustFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(12px, -18px, 0);
+    opacity: 0.45;
+  }
+}
+
+.hero-atmosphere-glow-drift {
+  animation: heroAtmosphereDrift 38s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-atmosphere-haze-breath {
+  animation: heroHazeBreath 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-atmosphere-depth-fog {
+  animation: heroDepthFog 42s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-atmosphere-reflection-a {
+  animation: heroReflectionDriftA 28s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-atmosphere-reflection-b {
+  animation: heroReflectionDriftB 32s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-atmosphere-reflection-c {
+  animation: heroReflectionDriftC 36s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-atmosphere-dust-float {
+  animation: heroAtmosphereDustFloat 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-atmosphere-glow-drift,
+  .hero-atmosphere-haze-breath,
+  .hero-atmosphere-depth-fog,
+  .hero-atmosphere-reflection-a,
+  .hero-atmosphere-reflection-b,
+  .hero-atmosphere-reflection-c,
+  .hero-atmosphere-dust-float {
+    animation: none !important;
+    will-change: auto;
+  }
+}
+
+/* Intelligence strip ambient glow */
+
+@keyframes intelligenceStripAmbient {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.04);
+    opacity: 0.72;
+  }
+}
+
+.intelligence-strip-ambient {
+  animation: intelligenceStripAmbient 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intelligence-strip-ambient {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+/* Product cards decorative chips */
+
+@keyframes biotechChipFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-8deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(-5deg);
+  }
+}
+
+.bi-toolkit-chip {
+  animation: biotechChipFloat 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bi-toolkit-chip {
+    animation: none !important;
+    will-change: auto;
+  }
+}
+
+/* Hero metric card marquee */
+
+@keyframes metricMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

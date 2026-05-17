@@ -1,0 +1,2 @@
+      <div className="hero-atmosphere-glow-drift absolute -right-[6%] top-[14%] h-[min(72vmin,560px)] w-[min(92vmin,760px)] max-w-[900px] rounded-full bg-[radial-gradient(ellipse_at_48%_42%,rgba(124,58,237,0.10),rgba(196,181,253,0.08)_38%,transparent_64%)] blur-[100px]" />
+      <div className="hero-atmosphere-haze-breath absolute -left-[8%] top-[8%] h-[min(68vmin,520px)] w-[min(96vw,920px)] rounded-full bg-[radial-gradient(ellipse_at_28%_38%,rgba(255,255,255,0.95),rgba(245,243,255,0.5)_42%,transparent_68%)] blur-[100px]" />
