@@ -1,13 +1,20 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+
+const EXPLORE_TOOL_LINKS = [
+  { label: "GLP-1 Weight Projection", href: "#tools" },
+  { label: "Plateau Risk Analysis", href: "#tools" },
+  { label: "Protein & Macro Planner", href: "#tools" },
+] as const;
 
 export default function HeroNavbar() {
   const lastScrollY = useRef(0);
   const [scrollingUp, setScrollingUp] = useState(true);
   const [navbarVisible, setNavbarVisible] = useState(true);
   const [scrollY, setScrollY] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
   const rafId = useRef<number | null>(null);
 
   const isOnHero = scrollY <= 20;
@@ -50,56 +57,187 @@ export default function HeroNavbar() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
   return (
-    <div
-      data-scrolling-up={scrollingUp ? "true" : "false"}
-      data-on-hero={isOnHero ? "true" : "false"}
-      className={`fixed top-0 left-0 right-0 z-[9999] transition-[transform,background-color,box-shadow,border-color,backdrop-filter] duration-300 ease-out will-change-transform ${
-        navbarVisible ? "translate-y-0" : "-translate-y-full"
-      } ${
-        useSolidBar
-          ? "border-b border-black/5 bg-white/95 shadow-[0_10px_30px_rgba(20,20,40,0.06)] backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent shadow-none"
-      }`}
-    >
-      <div className="relative mx-auto flex h-[72px] w-full max-w-[1280px] items-center px-5 sm:px-6 lg:px-8 xl:px-10">
-        <a
-          href="#"
-          className={`relative z-[101] flex shrink-0 items-center gap-4 transition-colors duration-200 ${
-            useSolidBar ? "text-[#0B0B14]" : "text-[#121044]"
-          }`}
-        >
-          <span className="text-[#6e43ff]">✦</span>
-          <span className="text-[22px] font-semibold tracking-[0.24em]">HORMOSCALE</span>
-        </a>
+    <>
+      <div
+        data-scrolling-up={scrollingUp ? "true" : "false"}
+        data-on-hero={isOnHero ? "true" : "false"}
+        className={`fixed top-0 left-0 right-0 z-[9999] transition-[transform,background-color,box-shadow,border-color,backdrop-filter] duration-300 ease-out will-change-transform ${
+          navbarVisible ? "translate-y-0" : "-translate-y-full"
+        } ${
+          useSolidBar
+            ? "border-b border-black/5 bg-white/95 shadow-[0_10px_30px_rgba(20,20,40,0.06)] backdrop-blur-xl"
+            : "border-b border-transparent bg-transparent shadow-none"
+        }`}
+      >
+        <div className="relative mx-auto flex h-[72px] w-[calc(100%-24px)] max-w-[1480px] items-center px-6 md:w-[calc(100%-48px)] lg:px-10 xl:px-12">
+          <a
+            href="#"
+            className={`relative z-[101] flex shrink-0 items-center gap-4 transition-colors duration-200 ${
+              useSolidBar ? "text-[#0B0B14]" : "text-[#121044]"
+            }`}
+          >
+            <span className="text-[#6e43ff]">✦</span>
+            <span className="text-[22px] font-semibold tracking-[0.24em]">HORMOSCALE</span>
+          </a>
 
-        <nav
-          className={`absolute left-1/2 top-1/2 z-[100] hidden -translate-x-1/2 -translate-y-1/2 items-center gap-10 text-[12px] font-semibold uppercase tracking-[0.1em] transition-colors duration-200 lg:flex xl:gap-12 xl:text-[13px] ${
-            useSolidBar ? "text-[#0B0B14]" : "text-[#18134d]"
-          }`}
-        >
-          {(
-            [
-              ["How it works", "#"],
-              ["Tools", "#tools"],
-              ["Science", "#"],
-              ["About", "#"],
-            ] as const
-          ).map(([item, href]) => (
-            <a key={item} href={href} className="whitespace-nowrap transition hover:text-[#5b2fe8]">
-              {item}
+          <nav
+            className={`absolute left-1/2 top-1/2 z-[100] hidden -translate-x-1/2 -translate-y-1/2 items-center gap-10 text-[12px] font-semibold uppercase tracking-[0.1em] transition-colors duration-200 lg:flex xl:gap-12 xl:text-[13px] ${
+              useSolidBar ? "text-[#0B0B14]" : "text-[#18134d]"
+            }`}
+            aria-label="Primary"
+          >
+            {(
+              [
+                ["How it works", "#"],
+                ["Tools", "#tools"],
+                ["Blog", "#"],
+                ["About", "#"],
+              ] as const
+            ).map(([item, href]) => (
+              <a key={item} href={href} className="whitespace-nowrap transition hover:text-[#5b2fe8]">
+                {item}
+              </a>
+            ))}
+          </nav>
+
+          <div className="relative z-[101] ml-auto flex items-center gap-1.5">
+            <a
+              href="#tools"
+              className="relative hidden items-center gap-2 rounded-xl bg-[#2F0A90] px-5 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:bg-[#260875] lg:inline-flex"
+            >
+              Launch Calculator
+              <ArrowRight className="size-4 shrink-0" />
             </a>
-          ))}
-        </nav>
 
-        <a
-          href="#tools"
-          className="relative z-[101] ml-auto hidden items-center gap-2 rounded-xl bg-[#2F0A90] px-5 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:bg-[#260875] lg:inline-flex"
-        >
-          Launch Calculator
-          <ArrowRight className="size-4 shrink-0" />
-        </a>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              className="flex size-11 flex-col items-center justify-center gap-[5px] rounded-xl text-[#1e1048] transition hover:bg-[rgba(124,58,237,0.08)] hover:text-[#5b2fe8] lg:size-10"
+              aria-expanded={menuOpen}
+              aria-controls="site-menu-panel"
+              aria-label="Open menu"
+            >
+              <span className="block h-0.5 w-[22px] rounded-full bg-current" />
+              <span className="block h-0.5 w-[13px] rounded-full bg-current" />
+            </button>
+          </div>
+        </div>
       </div>
-    </div>
+
+      {/* Menu: siblings of the transformed nav bar so position:fixed is viewport-relative and not clipped */}
+      <div
+        className={`fixed inset-0 z-[9998] transition-[visibility,opacity] duration-300 ease-out ${
+          menuOpen ? "visible bg-black/20 opacity-100 backdrop-blur-sm" : "invisible pointer-events-none opacity-0"
+        }`}
+        aria-hidden={!menuOpen}
+      >
+        <button
+          type="button"
+          className="absolute inset-0 cursor-default"
+          aria-label="Close menu"
+          tabIndex={menuOpen ? 0 : -1}
+          onClick={() => setMenuOpen(false)}
+        />
+      </div>
+
+      <div
+        id="site-menu-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        className={`fixed right-0 top-4 bottom-4 z-[9999] w-[min(420px,calc(100vw-24px))] overflow-y-auto rounded-l-[28px] border border-white/70 bg-[linear-gradient(145deg,#FFFFFF_0%,#F8F4FF_42%,#EFE7FF_100%)] shadow-[0_24px_80px_rgba(76,29,149,0.18)] transition-[transform,opacity,visibility] duration-300 ease-out ${
+          menuOpen
+            ? "visible pointer-events-auto translate-x-0 opacity-100"
+            : "invisible pointer-events-none translate-x-full opacity-0"
+        }`}
+      >
+        <div className="flex items-center justify-between gap-4 border-b border-[rgba(124,58,237,0.1)] px-6 py-5">
+          <a
+            href="#"
+            className="flex shrink-0 items-center gap-3 text-[#121044] transition-colors hover:text-[#0B0B14]"
+            onClick={() => setMenuOpen(false)}
+          >
+            <span className="text-[#6e43ff]">✦</span>
+            <span className="text-[17px] font-semibold tracking-[0.22em]">HORMOSCALE</span>
+          </a>
+          <button
+            type="button"
+            onClick={() => setMenuOpen(false)}
+            className="grid size-10 place-items-center rounded-xl text-[#2F0A90] transition hover:bg-[rgba(124,58,237,0.1)]"
+            aria-label="Close menu"
+          >
+            <X className="size-5" strokeWidth={2} />
+          </button>
+        </div>
+
+        <div className="px-6 pb-8 pt-6">
+          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C6FA8]">Explore tools</p>
+          <ul className="flex flex-col gap-1">
+            {EXPLORE_TOOL_LINKS.map(({ label, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  className="group flex items-center justify-between gap-3 rounded-xl px-3 py-3 text-[15px] font-semibold text-[#0B1026] transition hover:bg-[rgba(124,58,237,0.07)] hover:text-[#4c1d95]"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span className="min-w-0 text-left">{label}</span>
+                  <ArrowRight
+                    className="size-4 shrink-0 text-[#9889c4] transition group-hover:text-[#6D28D9]"
+                    strokeWidth={2}
+                    aria-hidden
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-10 border-t border-[rgba(124,58,237,0.12)] pt-8">
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C6FA8]">Navigate</p>
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+              <a
+                href="#"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-2xl border border-[rgba(124,58,237,0.2)] bg-white/70 px-4 text-[13px] font-semibold text-[#2F0A90] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] transition hover:border-[rgba(124,58,237,0.35)] hover:bg-white"
+                onClick={() => setMenuOpen(false)}
+              >
+                Home
+              </a>
+              <a
+                href="#"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-2xl border border-[rgba(124,58,237,0.2)] bg-white/70 px-4 text-[13px] font-semibold text-[#2F0A90] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] transition hover:border-[rgba(124,58,237,0.35)] hover:bg-white"
+                onClick={() => setMenuOpen(false)}
+              >
+                About
+              </a>
+              <a
+                href="#"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-2xl border border-[rgba(124,58,237,0.2)] bg-white/70 px-4 text-[13px] font-semibold text-[#2F0A90] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] transition hover:border-[rgba(124,58,237,0.35)] hover:bg-white"
+                onClick={() => setMenuOpen(false)}
+              >
+                Blog
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }

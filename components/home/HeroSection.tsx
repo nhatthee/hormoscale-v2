@@ -40,7 +40,7 @@ const metricCards = [
 
 function HeroGlassInsightModule() {
   return (
-    <div className="relative min-h-[320px] w-full flex-1 overflow-hidden rounded-[28px] drop-shadow-[0_20px_60px_rgba(124,58,237,0.18)] sm:min-h-[360px] lg:min-h-0">
+    <div className="relative min-h-[320px] w-full flex-1 overflow-hidden rounded-[28px] sm:min-h-[360px] lg:min-h-0">
       <img
         src="/images/hero-cells.png"
         alt="GLP-1 biotech cells"
