@@ -1,21 +1,51 @@
 import { ArrowRight } from "lucide-react";
 
+const footerParticles = [
+  { left: "12%", top: "22%", size: 3 },
+  { left: "78%", top: "18%", size: 2 },
+  { left: "88%", top: "62%", size: 4 },
+  { left: "24%", top: "72%", size: 2 },
+  { left: "52%", top: "38%", size: 2 },
+  { left: "66%", top: "84%", size: 3 },
+] as const;
+
 export default function FinalCTASection() {
   return (
-    <section className="relative overflow-hidden bg-[#13055b] py-20 text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_80%,rgba(158,125,255,0.45),transparent_28%),radial-gradient(circle_at_18%_20%,rgba(91,47,232,0.25),transparent_26%)]" />
-
-      <div className="absolute bottom-[-120px] right-[-80px] h-[280px] w-[720px] rounded-[50%] border border-white/10 bg-white/5 blur-sm" />
-
-      <div className="absolute right-[-40px] bottom-[-30px] opacity-10">
-        <img
-          src="/images/grid-wave.png"
-          alt=""
-          className="w-[620px]"
+    <section className="relative overflow-hidden bg-[#1a1447] py-20 text-white">
+      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
+          <div
+          className="absolute inset-0"
+          style={{
+            background: [
+              "linear-gradient(165deg, #2e1065 0%, #312e81 38%, #1e1b4b 72%, #17143f 100%)",
+              "radial-gradient(ellipse 120% 80% at 50% 100%, rgba(124, 58, 237, 0.22), transparent 55%)",
+            ].join(", "),
+          }}
         />
+        <div className="absolute left-1/2 top-[38%] h-[min(70vw,520px)] w-[min(95vw,880px)] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_50%_42%,rgba(196,181,253,0.14),rgba(167,139,250,0.06),transparent_68%)] blur-[110px] opacity-90" />
+        <div className="absolute -right-[18%] bottom-[-12%] h-[min(65vw,440px)] w-[min(85vw,620px)] rounded-full bg-[radial-gradient(circle_at_40%_40%,rgba(129,140,248,0.12),rgba(91,33,182,0.08),transparent_70%)] blur-[100px] opacity-75" />
+        <div className="absolute -left-[12%] top-[28%] h-[min(50vw,360px)] w-[min(70vw,500px)] rounded-full bg-[radial-gradient(circle_at_55%_45%,rgba(233,213,255,0.08),rgba(192,132,252,0.05),transparent_68%)] blur-[96px] opacity-70" />
+        <div className="absolute right-[8%] top-[12%] h-[min(40vw,280px)] w-[min(55vw,380px)] rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(165,243,252,0.06),transparent_72%)] blur-[88px] opacity-60" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_95%_88%_at_50%_50%,transparent_42%,rgba(15,10,40,0.28)_100%)] opacity-80" />
       </div>
 
-      <div className="relative mx-auto max-w-3xl px-6 text-center">
+      <div className="pointer-events-none absolute inset-0 z-[1] overflow-hidden" aria-hidden>
+        {footerParticles.map((p, i) => (
+          <span
+            key={i}
+            className="absolute rounded-full bg-white/40 shadow-[0_0_14px_rgba(196,181,253,0.35)] blur-[0.5px]"
+            style={{
+              width: p.size,
+              height: p.size,
+              left: p.left,
+              top: p.top,
+              opacity: 0.22 + (i % 3) * 0.06,
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="relative z-[2] mx-auto max-w-3xl px-6 text-center">
         <h2 className="font-serif text-[42px] font-semibold tracking-[-0.04em] text-white">
           Ready to take control of your journey?
         </h2>
@@ -27,7 +57,7 @@ export default function FinalCTASection() {
 
         <a
           href="#tools"
-          className="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-[13px] font-bold tracking-[-0.01em] text-[#24105f] shadow-[0_20px_60px_rgba(255,255,255,0.16)] transition hover:-translate-y-0.5 hover:bg-[#f8f6ff]"
+          className="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-[13px] font-bold tracking-[-0.01em] text-[#24105f] shadow-[0_20px_60px_rgba(255,255,255,0.14)] transition hover:-translate-y-0.5 hover:bg-[#f8f6ff]"
         >
           Launch Calculator
           <ArrowRight className="size-4" />

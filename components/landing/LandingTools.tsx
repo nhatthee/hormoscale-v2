@@ -3,6 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import { BiotechAmbientFields } from "./BiotechAmbientFields";
 import { FadeIn } from "./FadeIn";
+import { LandingAtmosphere } from "./LandingAtmosphere";
 import { landingShellClass } from "./landingShell";
 
 const cards = [
@@ -78,22 +79,36 @@ export function LandingTools() {
   return (
     <section
       id="tools"
-      className="relative scroll-mt-24 overflow-hidden bg-white py-28 text-[#0B1220] sm:py-32 lg:py-40"
+      className="relative scroll-mt-24 overflow-hidden py-28 text-[#0B1220] sm:py-32 lg:py-40"
       style={{
         background:
-          "linear-gradient(180deg, #FFFFFF 0%, #FAFCFC 38%, #F8FAFB 72%, #FFFFFF 100%)",
+          "linear-gradient(180deg, rgba(255,255,255,0.97) 0%, #faf7ff 28%, #f3ecff 52%, #ecfdf7 78%, #fbf9ff 100%)",
       }}
     >
-      <div className="pointer-events-none absolute inset-0" aria-hidden>
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#02070A]/35 via-[#031012]/12 to-transparent sm:h-44"
+        aria-hidden
+      />
+      <div className="pointer-events-none absolute inset-0 opacity-[0.38]" aria-hidden>
         <div
-          className="absolute inset-0 opacity-[0.35]"
+          className="absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(rgba(148, 163, 184, 0.15) 0.5px, transparent 0.6px)",
+              "radial-gradient(rgba(148, 163, 184, 0.12) 0.5px, transparent 0.6px)",
             backgroundSize: "28px 28px",
           }}
         />
       </div>
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <div
+          className="absolute inset-0 opacity-[0.55]"
+          style={{
+            background:
+              "radial-gradient(ellipse 100% 60% at 50% 0%, rgba(237,233,254,0.35), transparent 58%), radial-gradient(ellipse 70% 50% at 85% 40%, rgba(196,181,253,0.12), transparent 55%)",
+          }}
+        />
+      </div>
+      <LandingAtmosphere variant="hero" />
       <MolecularFade />
       <BiotechAmbientFields />
 
@@ -123,7 +138,16 @@ export function LandingTools() {
         <div id="tool-cards" className="mt-20 grid gap-8 sm:grid-cols-2 lg:mt-24 lg:gap-10">
           {cards.map((c, i) => (
             <FadeIn key={c.title} delay={i * 0.05}>
-              <article className="group flex h-full flex-col rounded-3xl border border-slate-200/78 bg-[#FAFBFC] p-7 shadow-[0_28px_72px_rgba(15,23,42,0.075),0_1px_0_rgba(255,255,255,0.9)_inset] transition hover:border-[#00D6C9]/32 hover:shadow-[0_32px_88px_rgba(0,168,158,0.14)] sm:p-8">
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/70 bg-gradient-to-br from-white/92 via-[#FAFBFC]/95 to-[#f5f0ff]/88 p-7 shadow-[0_32px_88px_rgba(91,33,182,0.08),0_0_50px_rgba(0,214,201,0.06),0_1px_0_rgba(255,255,255,0.95)_inset] backdrop-blur-[12px] transition duration-500 ease-out hover:border-[#00D6C9]/35 hover:shadow-[0_40px_100px_rgba(0,168,158,0.12),0_0_72px_rgba(167,139,250,0.08)] sm:p-8">
+                <div
+                  className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.14),transparent_72%)] opacity-70 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                  aria-hidden
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 rounded-3xl bg-[radial-gradient(ellipse_90%_70%_at_50%_100%,rgba(20,227,214,0.04),transparent_55%)] opacity-90"
+                  aria-hidden
+                />
+                <div className="relative flex flex-col">
                 <HexIcon gradient={c.hue} ring={c.ring} />
                 <h3 className="mt-6 text-[18px] font-semibold tracking-[-0.018em] text-[#020617] group-hover:text-[#00a89e]">
                   {c.title}
@@ -133,6 +157,7 @@ export function LandingTools() {
                   Learn more
                   <ArrowRight className="size-4" />
                 </span>
+                </div>
               </article>
             </FadeIn>
           ))}

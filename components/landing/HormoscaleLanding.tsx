@@ -1,5 +1,5 @@
 import { LandingFooter } from "./LandingFooter";
-import { LandingHero } from "./LandingHero";
+import { LandingHeroV2Test } from "./LandingHeroV2Test";
 import { LandingNavbar } from "./LandingNavbar";
 import { LandingReports } from "./LandingReports";
 import { LandingResults } from "./LandingResults";
@@ -10,7 +10,7 @@ export function HormoscaleLanding() {
     <>
       <LandingNavbar />
       <main>
-        <LandingHero />
+        <LandingHeroV2Test />
         <LandingTools />
         <LandingResults />
         <LandingReports />

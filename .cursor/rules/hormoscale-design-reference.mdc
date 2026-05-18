@@ -10,7 +10,7 @@ alwaysApply: false
 
 Before any visual, layout, spacing, color, or typography change on Hormoscale marketing UI, **open and follow this image**. If uncertain, match the reference more closely — do not invent a new direction.
 
-**Atmosphere system:** `components/landing/CinematicEnvironment.tsx` + `hi-energy-glow` / `hi-volumetric-panel` in `app/globals.css`. Sections use translucent overlays — avoid solid white section backgrounds that break continuous haze.
+**Atmosphere system:** `HormoscaleIntelligenceLanding.tsx` / preview landing sections + `hi-energy-glow` / `hi-volumetric-panel` in `app/globals.css`. Sections use translucent overlays — avoid solid white section backgrounds that break continuous haze.
 
 ## Required direction
 

@@ -30,9 +30,22 @@ const stagger = {
   },
 };
 
+function PageAtmosphere() {
+  return (
+    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_130%_85%_at_50%_-15%,rgba(255,255,255,0.98)_0%,transparent_52%),radial-gradient(ellipse_90%_55%_at_5%_35%,rgba(237,233,254,0.55),transparent_48%),radial-gradient(ellipse_75%_50%_at_92%_25%,rgba(224,231,255,0.48),transparent_46%),radial-gradient(ellipse_110%_65%_at_50%_105%,rgba(204,251,241,0.38),transparent_58%),linear-gradient(180deg,#fefeff_0%,#faf7ff_32%,#f2ecff_55%,#ecfdf9_82%,#faf8ff_100%)]" />
+      <div className="hi-animate-blob absolute -left-[14%] top-[14%] h-[min(56vw,520px)] w-[min(56vw,520px)] rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.26),transparent_68%)] blur-[88px]" />
+      <div className="hi-animate-blob absolute -right-[10%] top-[38%] h-[min(48vw,460px)] w-[min(48vw,460px)] rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.16),transparent_72%)] blur-[96px] [animation-delay:-10s]" />
+      <div className="absolute bottom-[5%] left-1/2 h-[min(62vh,560px)] w-[min(118%,920px)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_50%_60%,rgba(20,227,214,0.16),transparent_62%)] blur-[110px]" />
+      <div className="absolute inset-x-0 top-[28%] h-[45vh] bg-[radial-gradient(ellipse_95%_70%_at_50%_50%,rgba(139,92,246,0.06),transparent_72%)] blur-3xl" />
+    </div>
+  );
+}
+
 export default function HormoscaleLandingPageReference() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#fbf9ff] text-[#17143f]">
+    <main className="relative min-h-screen overflow-x-hidden bg-transparent text-[#17143f]">
+      <PageAtmosphere />
       <Navbar />
       <Hero />
       <ProjectionPreview />
@@ -79,13 +92,16 @@ function Navbar() {
 
 function Hero() {
   return (
-    <section className="relative min-h-[920px] overflow-hidden pt-28 sm:pt-32 lg:min-h-screen lg:pt-36">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(255,255,255,0.96),transparent_30%),radial-gradient(circle_at_85%_28%,rgba(109,40,217,0.38),transparent_38%),radial-gradient(circle_at_76%_65%,rgba(34,211,238,0.32),transparent_34%),linear-gradient(90deg,#ffffff_0%,#f6f0ff_38%,#dcd9ff_64%,#5d6fcf_100%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_35%_58%,rgba(255,255,255,0.68),transparent_26%),radial-gradient(circle_at_88%_48%,rgba(14,165,233,0.22),transparent_32%)]" />
-      <div className="absolute right-0 top-0 h-full w-[62%] bg-[linear-gradient(110deg,transparent_0%,rgba(61,72,172,0.18)_30%,rgba(30,37,109,0.45)_100%)]" />
+    <section className="relative min-h-[min(100vh,1040px)] overflow-hidden pt-28 sm:pt-32 lg:min-h-screen lg:pt-[8.5rem]">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(255,255,255,0.98),transparent_30%),radial-gradient(circle_at_82%_26%,rgba(109,40,217,0.44),transparent_36%),radial-gradient(circle_at_74%_62%,rgba(34,211,238,0.38),transparent_32%),linear-gradient(90deg,#ffffff_0%,#f6f0ff_36%,#dcd9ff_62%,#5d6fcf_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_32%_54%,rgba(255,255,255,0.78),transparent_24%),radial-gradient(circle_at_88%_44%,rgba(14,165,233,0.28),transparent_30%)]" />
+      <div className="absolute right-0 top-0 h-full w-[64%] bg-[linear-gradient(110deg,transparent_0%,rgba(61,72,172,0.22)_28%,rgba(30,37,109,0.52)_100%)]" />
+      <div className="hero-atmosphere-depth-fog pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_72%_58%_at_70%_52%,rgba(14,165,233,0.09),transparent_52%)] mix-blend-multiply opacity-90" aria-hidden />
+      <div className="pointer-events-none absolute inset-x-[-8%] bottom-0 h-[48%] bg-[radial-gradient(ellipse_100%_80%_at_50%_100%,rgba(237,233,254,0.5),transparent_58%)] blur-2xl opacity-80" aria-hidden />
       <FloatingParticles />
+      <HeroAmbientMotes />
 
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[0.78fr_1.22fr] lg:items-center lg:px-8">
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:gap-14 sm:px-6 lg:grid-cols-[0.62fr_1.38fr] lg:items-center lg:gap-x-16 lg:px-8">
         <motion.div
           variants={stagger}
           initial="hidden"
@@ -98,13 +114,13 @@ function Hero() {
             <ChevronRight className="h-3.5 w-3.5" />
           </motion.div>
 
-          <motion.h1 variants={fadeUp} className="max-w-[560px] font-serif text-[52px] font-semibold leading-[0.97] tracking-[-0.055em] text-[#161044] sm:text-[76px] lg:text-[82px]">
+          <motion.h1 variants={fadeUp} className="max-w-[580px] font-serif text-[52px] font-semibold leading-[0.97] tracking-[-0.055em] text-[#161044] sm:text-[76px] lg:text-[84px]">
             See the future
             <br />
             of <span className="italic text-[#7c3aed]">your progress.</span>
           </motion.h1>
 
-          <motion.p variants={fadeUp} className="mt-8 max-w-[440px] text-base leading-8 text-[#322d63]/72 sm:text-lg">
+          <motion.p variants={fadeUp} className="mt-9 max-w-[460px] text-base leading-[1.75] text-[#322d63]/76 sm:text-lg sm:leading-8">
             Advanced projection modeling, metabolic tracking, and clinical-grade insights — built to help you understand your long-term results.
           </motion.p>
 
@@ -131,33 +147,36 @@ function Hero() {
 function HeroVisual() {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.96 }}
+      initial={{ opacity: 0, scale: 0.97 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.8, delay: 0.2 }}
-      className="relative min-h-[520px] lg:min-h-[690px]"
+      transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
+      className="relative min-h-[580px] sm:min-h-[620px] lg:min-h-[min(820px,82vh)]"
     >
-      <div className="absolute inset-x-[-20%] bottom-4 top-0 rounded-[4rem] bg-[radial-gradient(circle_at_52%_48%,rgba(124,58,237,0.22),transparent_33%),radial-gradient(circle_at_72%_54%,rgba(45,212,191,0.38),transparent_26%),radial-gradient(circle_at_82%_18%,rgba(255,255,255,0.55),transparent_21%)] blur-2xl" />
-      <div className="absolute right-[-90px] top-20 hidden h-[520px] w-[230px] rounded-full border border-white/30 bg-white/10 blur-[0.2px] lg:block">
+      <div className="absolute inset-x-[-32%] bottom-0 top-[-6%] rounded-[4.5rem] bg-[radial-gradient(circle_at_48%_52%,rgba(124,58,237,0.26),transparent_36%),radial-gradient(circle_at_68%_58%,rgba(45,212,191,0.42),transparent_30%),radial-gradient(circle_at_78%_16%,rgba(255,255,255,0.62),transparent_22%),radial-gradient(circle_at_22%_78%,rgba(196,181,253,0.18),transparent_40%)] blur-[100px]" aria-hidden />
+      <div className="hi-animate-blob absolute inset-x-[-10%] top-[8%] bottom-[20%] rounded-[40%] bg-[radial-gradient(ellipse_at_60%_50%,rgba(99,102,241,0.12),transparent_70%)] blur-3xl opacity-70" aria-hidden />
+      <div className="absolute right-[-100px] top-16 hidden h-[min(580px,70vh)] w-[250px] rounded-full border border-white/35 bg-white/[0.12] shadow-[0_0_60px_rgba(255,255,255,0.12)] backdrop-blur-[2px] lg:block">
         <DNAHelix />
       </div>
 
-      <MetricCard className="left-[10%] top-12 hidden lg:block" label="Projected Total Loss" value="31.2" suffix="lbs" note="20.1% of initial weight" />
-      <MetricCard className="right-[10%] top-24" label="Confidence Range" value="28.1 - 34.3" suffix="lbs" note="High Confidence" compact />
+      <MetricCard className="left-[6%] top-10 hidden lg:block" label="Projected Total Loss" value="31.2" suffix="lbs" note="20.1% of initial weight" />
+      <MetricCard className="right-[6%] top-20" label="Confidence Range" value="28.1 - 34.3" suffix="lbs" note="High Confidence" compact />
 
-      <div className="absolute bottom-28 left-1/2 h-[280px] w-[720px] -translate-x-1/2 rotate-[-8deg] rounded-[2.25rem] border border-white/30 bg-white/10 shadow-[0_40px_100px_rgba(70,60,180,0.28)] backdrop-blur-sm sm:w-[860px] lg:bottom-36 lg:w-[900px]">
-        <div className="absolute inset-0 rounded-[2.25rem] bg-[linear-gradient(135deg,rgba(255,255,255,0.28),rgba(124,58,237,0.08),rgba(34,211,238,0.12))]" />
+      <div className="absolute bottom-[26%] left-1/2 z-0 h-[min(48%,380px)] w-[min(108%,880px)] -translate-x-1/2 rounded-[3rem] bg-[radial-gradient(ellipse_at_50%_50%,rgba(124,58,237,0.35),rgba(34,211,238,0.15),transparent_70%)] opacity-60 blur-[72px]" aria-hidden />
+      <div className="hi-volumetric-panel absolute bottom-20 left-1/2 z-[1] h-[min(38vw,360px)] min-h-[288px] w-[min(96vw,1060px)] max-w-[1060px] -translate-x-1/2 rotate-[-7deg] rounded-[2.5rem] border border-white/50 shadow-[0_52px_140px_rgba(55,45,140,0.34),0_0_100px_rgba(167,139,250,0.28),inset_0_1px_0_rgba(255,255,255,0.85)] sm:bottom-24 sm:h-[340px] lg:bottom-[8.5rem] lg:h-[min(42vw,430px)] lg:max-h-[440px]">
+        <div className="absolute inset-0 rounded-[2.5rem] bg-[linear-gradient(145deg,rgba(255,255,255,0.42),rgba(124,58,237,0.09),rgba(34,211,238,0.14))]" />
+        <div className="absolute inset-[1px] rounded-[2.45rem] ring-1 ring-white/25" aria-hidden />
         <div
-          className="absolute inset-0 rounded-[2.25rem] opacity-30"
+          className="absolute inset-0 rounded-[2.5rem] opacity-[0.28]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.45) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.45) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
+              "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+            backgroundSize: "44px 44px",
           }}
         />
         <ProjectionSvg />
       </div>
 
-      <div className="absolute bottom-16 left-8 right-0 grid max-w-[520px] grid-cols-3 gap-3 lg:bottom-20 lg:left-[18%]">
+      <div className="absolute bottom-14 left-6 right-0 z-[2] grid max-w-[560px] grid-cols-3 gap-3 lg:bottom-[5.5rem] lg:left-[14%] lg:gap-4">
         <MiniMetric value="167.8 lbs" label="Current Weight" />
         <MiniMetric value="1.2 lbs / week" label="Optimal Pace" />
         <MiniMetric value="Metabolic Shift" label="Week 4 of 12" />
@@ -176,7 +195,7 @@ function ProjectionSvg() {
           <stop offset="1" stopColor="#22d3ee" />
         </linearGradient>
         <filter id="heroGlow">
-          <feGaussianBlur stdDeviation="6" result="blur" />
+          <feGaussianBlur stdDeviation="7" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
             <feMergeNode in="SourceGraphic" />
@@ -188,13 +207,14 @@ function ProjectionSvg() {
           key={i}
           d={`M ${80 - i * 16} ${230 - i * 12} C 260 ${210 - i * 35}, 430 ${120 - i * 10}, 820 ${65 + i * 22}`}
           fill="none"
-          stroke={i === 2 ? "url(#mainLine)" : i % 2 ? "rgba(103,232,249,.42)" : "rgba(139,92,246,.38)"}
-          strokeWidth={i === 2 ? 4 : 1.5}
+          stroke={i === 2 ? "url(#mainLine)" : i % 2 ? "rgba(103,232,249,.44)" : "rgba(139,92,246,.4)"}
+          strokeWidth={i === 2 ? 5 : 1.65}
           filter={i === 2 ? "url(#heroGlow)" : undefined}
+          className={i === 2 ? "hi-energy-glow-strong" : undefined}
         />
       ))}
-      <circle cx="820" cy="65" r="9" fill="#22d3ee" filter="url(#heroGlow)" />
-      <circle cx="820" cy="65" r="17" fill="none" stroke="rgba(34,211,238,.55)" strokeWidth="2" />
+      <circle className="hi-node-mint-bloom" cx="820" cy="65" r="10" fill="#22d3ee" filter="url(#heroGlow)" />
+      <circle cx="820" cy="65" r="19" fill="none" stroke="rgba(34,211,238,.6)" strokeWidth="2" />
     </svg>
   );
 }
@@ -209,7 +229,9 @@ function ProjectionPreview() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f7f1ff_55%,#fbf9ff_100%)] py-20 sm:py-24">
+    <section className="relative overflow-hidden py-24 sm:py-28">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_85%_55%_at_50%_0%,rgba(255,255,255,0.92),transparent_52%),linear-gradient(180deg,rgba(255,255,255,0.72)_0%,rgba(247,241,255,0.82)_42%,rgba(251,249,255,0.88)_72%,rgba(236,253,250,0.35)_100%)]" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_15%_60%,rgba(224,231,255,0.22),transparent_55%)] opacity-80 blur-2xl" aria-hidden />
       <WaveGrid />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="mb-12 flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
@@ -225,8 +247,8 @@ function ProjectionPreview() {
           </div>
         </div>
 
-        <div className="relative h-[360px] sm:h-[420px]">
-          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1000 360" preserveAspectRatio="none">
+        <div className="relative h-[380px] rounded-3xl border border-white/50 bg-white/25 px-2 py-3 shadow-[0_32px_80px_rgba(91,33,182,0.08),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-md sm:h-[440px] sm:px-4">
+          <svg className="absolute inset-0 h-full w-full rounded-2xl" viewBox="0 0 1000 360" preserveAspectRatio="none">
             <defs>
               <linearGradient id="timelineLine" x1="0" x2="1">
                 <stop offset="0" stopColor="#67e8f9" />
@@ -244,7 +266,7 @@ function ProjectionPreview() {
                 <p className="text-xs font-bold text-[#6d28d9]">{p.month}</p>
                 <p className="font-serif text-3xl font-semibold tracking-[-0.04em] text-[#17143f]">{p.value}</p>
               </div>
-              <div className="mx-auto h-5 w-5 rounded-full border-[5px] border-white bg-[#8b5cf6] shadow-[0_0_24px_rgba(124,58,237,0.55)]" />
+              <div className="hi-milestone-glow mx-auto h-5 w-5 rounded-full border-[5px] border-white bg-[#8b5cf6] shadow-[0_0_28px_rgba(124,58,237,0.55)]" />
               <p className="mt-3 whitespace-nowrap text-center text-xs font-medium text-[#4c477a]/70">{p.note}</p>
             </div>
           ))}
@@ -263,20 +285,33 @@ function IntelligenceCards() {
   ];
 
   return (
-    <section id="tools" className="relative bg-[#fbf9ff] py-16 sm:py-20">
+    <section id="tools" className="relative overflow-hidden py-20 sm:py-24">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_100%_60%_at_50%_10%,rgba(255,255,255,0.65),transparent_52%),radial-gradient(ellipse_80%_50%_at_85%_85%,rgba(196,181,253,0.14),transparent_50%)]" aria-hidden />
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        <p className="mb-6 text-xs font-bold uppercase tracking-[0.16em] text-[#6d28d9]">Intelligence that goes beyond the scale</p>
-        <div className="grid gap-5 lg:grid-cols-3">
+        <p className="mb-8 text-xs font-bold uppercase tracking-[0.16em] text-[#6d28d9]">Intelligence that goes beyond the scale</p>
+        <div className="grid gap-6 lg:grid-cols-3 lg:gap-7">
           {cards.map((card) => (
-            <div key={card.title} className="group relative min-h-[260px] overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/55 p-7 shadow-[0_20px_70px_rgba(90,70,160,0.08)] backdrop-blur-xl transition hover:-translate-y-1 hover:shadow-[0_24px_90px_rgba(90,70,160,0.14)]">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_74%,rgba(139,92,246,0.16),transparent_28%),radial-gradient(circle_at_82%_45%,rgba(34,211,238,0.13),transparent_24%)]" />
+            <div
+              key={card.title}
+              className="group relative min-h-[280px] overflow-hidden rounded-[2rem] border border-white/85 bg-gradient-to-br from-white/75 via-white/48 to-[rgba(236,253,245,0.38)] p-8 shadow-[0_32px_100px_rgba(91,33,182,0.11),0_2px_0_rgba(255,255,255,0.95)_inset,0_0_0_1px_rgba(255,255,255,0.35)_inset] backdrop-blur-[22px] transition duration-500 ease-out hover:-translate-y-[3px] hover:shadow-[0_40px_110px_rgba(91,33,182,0.16),0_0_80px_rgba(167,139,250,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            >
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(255,255,255,0.65),transparent_42%),radial-gradient(circle_at_78%_88%,rgba(139,92,246,0.14),transparent_36%),radial-gradient(circle_at_50%_50%,rgba(45,212,191,0.06),transparent_55%)]" />
+              <div className="absolute -right-24 -top-24 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.18),transparent_72%)] blur-2xl transition-opacity duration-500 group-hover:opacity-100" aria-hidden />
               <div className="relative flex items-start justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f0eaff] text-[#6d28d9]"><card.icon className="h-5 w-5" /></div>
-                <button className="rounded-xl border border-violet-100 bg-white/55 p-2 text-[#8b5cf6]"><ChevronRight className="h-4 w-4" /></button>
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-100/80 bg-[linear-gradient(145deg,rgba(240,234,255,0.95),rgba(255,255,255,0.55))] text-[#6d28d9] shadow-[0_8px_28px_rgba(124,58,237,0.12),inset_0_1px_0_rgba(255,255,255,0.9)]">
+                  <card.icon className="h-5 w-5" />
+                </div>
+                <button
+                  type="button"
+                  className="rounded-xl border border-white/70 bg-white/50 p-2.5 text-[#8b5cf6] shadow-sm backdrop-blur-md transition group-hover:border-violet-200/90 group-hover:bg-white/70"
+                  aria-label="Learn more"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
               </div>
-              <div className="relative mt-5">
-                <h3 className="font-serif text-xl font-semibold tracking-[-0.03em]">{card.title}</h3>
-                <p className="mt-4 max-w-[230px] text-sm leading-7 text-[#4c477a]/72">{card.text}</p>
+              <div className="relative mt-6">
+                <h3 className="font-serif text-[1.35rem] font-semibold tracking-[-0.03em] text-[#161044] sm:text-xl">{card.title}</h3>
+                <p className="mt-4 max-w-[260px] text-sm leading-[1.75] text-[#4c477a]/78">{card.text}</p>
               </div>
               <CardVisual type={card.visual} />
             </div>
@@ -289,19 +324,22 @@ function IntelligenceCards() {
 
 function ReportSection() {
   return (
-    <section className="relative bg-[#fbf9ff] py-16 sm:py-20">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-2 lg:px-8">
-        <div className="relative h-[360px] sm:h-[440px]">
-          <ReportPage className="left-0 top-24 rotate-[-3deg] scale-90 opacity-80" title="Estimate Summary" />
+    <section className="relative overflow-hidden py-20 sm:py-24">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_25%_45%,rgba(224,231,255,0.4),transparent_58%),radial-gradient(ellipse_50%_45%_at_90%_20%,rgba(204,251,241,0.18),transparent_50%)]" aria-hidden />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[min(90vw,720px)] w-[min(90vw,720px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.08),transparent_68%)] blur-3xl" aria-hidden />
+      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+        <div className="relative mx-auto h-[420px] w-full max-w-[520px] sm:h-[480px] lg:mx-0 lg:h-[540px] lg:max-w-none">
+          <div className="absolute left-1/2 top-16 z-[5] h-[400px] w-[280px] -translate-x-1/2 rounded-[1.75rem] bg-[radial-gradient(ellipse_at_50%_35%,rgba(124,58,237,0.22),rgba(34,211,238,0.12),transparent_72%)] blur-[40px]" aria-hidden />
+          <ReportPage className="left-0 top-[5.5rem] rotate-[-3deg] scale-90 opacity-[0.82]" title="Estimate Summary" />
           <ReportCover />
-          <ReportPage className="right-8 top-20 rotate-[3deg] scale-95 opacity-80" title="Generic Outcome" />
+          <ReportPage className="right-0 top-20 rotate-[3deg] scale-95 opacity-[0.82] sm:right-2" title="Generic Outcome" />
         </div>
-        <div>
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.16em] text-[#6d28d9]">Your Clinical Intelligence Report</p>
-          <h2 className="max-w-[430px] font-serif text-4xl leading-tight tracking-[-0.045em] sm:text-5xl">
+        <div className="lg:pl-4">
+          <p className="mb-6 text-xs font-bold uppercase tracking-[0.16em] text-[#6d28d9]">Your Clinical Intelligence Report</p>
+          <h2 className="max-w-[460px] font-serif text-4xl leading-[1.08] tracking-[-0.045em] text-[#161044] sm:text-[2.75rem]">
             A report that reveals what matters.
           </h2>
-          <ul className="mt-8 space-y-4 text-sm font-medium text-[#443e78]/78">
+          <ul className="mt-10 space-y-5 text-sm font-medium leading-relaxed text-[#443e78]/82">
             {[
               "Personalized projections",
               "Metabolic & response insights",
@@ -311,7 +349,10 @@ function ReportSection() {
               <li key={item} className="flex items-center gap-3"><Check className="h-4 w-4 text-[#6d28d9]" />{item}</li>
             ))}
           </ul>
-          <button className="mt-9 inline-flex items-center gap-3 rounded-xl border border-violet-200 bg-white/60 px-6 py-3 text-sm font-bold text-[#6d28d9] shadow-sm backdrop-blur-xl transition hover:bg-white">
+          <button
+            type="button"
+            className="mt-10 inline-flex items-center gap-3 rounded-xl border border-violet-200/90 bg-gradient-to-br from-white/75 to-white/50 px-7 py-3.5 text-sm font-bold text-[#6d28d9] shadow-[0_16px_44px_rgba(124,58,237,0.12),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl transition hover:border-violet-300 hover:shadow-[0_20px_56px_rgba(124,58,237,0.16)]"
+          >
             See Sample Report <FileText className="h-4 w-4" />
           </button>
         </div>
@@ -329,9 +370,10 @@ function TrackingMatters() {
   ];
 
   return (
-    <section className="bg-[#fbf9ff] py-14 sm:py-16">
+    <section className="relative overflow-hidden py-16 sm:py-20">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_45%_at_50%_0%,rgba(255,255,255,0.55),transparent_50%)]" aria-hidden />
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        <p className="mb-8 text-xs font-bold uppercase tracking-[0.16em] text-[#6d28d9]">Why tracking matters everything</p>
+        <p className="mb-10 text-xs font-bold uppercase tracking-[0.16em] text-[#6d28d9]">Why tracking matters everything</p>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
             <div key={item.title} className="flex gap-5">
@@ -359,12 +401,17 @@ function FAQ() {
   ];
 
   return (
-    <section className="bg-[#fbf9ff] py-12 sm:py-16">
+    <section className="relative overflow-hidden py-14 sm:py-16">
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_0%,rgba(237,233,254,0.25)_50%,transparent_100%)]" aria-hidden />
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        <p className="mb-8 text-xs font-bold uppercase tracking-[0.16em] text-[#6d28d9]">Frequently Asked Questions</p>
+        <p className="mb-10 text-xs font-bold uppercase tracking-[0.16em] text-[#6d28d9]">Frequently Asked Questions</p>
         <div className="grid gap-4 lg:grid-cols-2">
           {questions.map((q) => (
-            <button key={q} className="flex items-center justify-between rounded-xl border border-violet-100 bg-white/55 px-6 py-4 text-left text-sm font-semibold text-[#312b66] shadow-sm backdrop-blur-xl transition hover:bg-white">
+            <button
+              key={q}
+              type="button"
+              className="flex items-center justify-between rounded-xl border border-white/80 bg-white/55 px-6 py-4 text-left text-sm font-semibold text-[#312b66] shadow-[0_12px_40px_rgba(91,33,182,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-xl transition hover:border-violet-100 hover:bg-white/90"
+            >
               {q}
               <span className="text-xl text-[#6d28d9]">+</span>
             </button>
@@ -377,10 +424,12 @@ function FAQ() {
 
 function FinalCTA() {
   return (
-    <section className="relative overflow-hidden rounded-t-[1.75rem] bg-[#16085a] py-20 text-white sm:py-24">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_48%,rgba(168,85,247,0.55),transparent_28%),radial-gradient(circle_at_23%_38%,rgba(255,255,255,0.17),transparent_25%),linear-gradient(90deg,#170b58,#38138c_58%,#7c3aed)]" />
+    <section className="relative overflow-hidden rounded-t-[2rem] py-24 text-white sm:py-28">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_85%_65%_at_75%_35%,rgba(192,132,252,0.42),transparent_45%),radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.2),transparent_26%),radial-gradient(ellipse_100%_70%_at_50%_110%,rgba(91,33,182,0.55),transparent_50%),linear-gradient(125deg,#0a041f_0%,#150a45_28%,#2a1570_55%,#5b21b6_88%,#6d28d9_100%)]" />
+      <div className="hi-animate-blob pointer-events-none absolute -left-[20%] bottom-[-15%] h-[min(70vw,520px)] w-[min(70vw,520px)] rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.22),transparent_70%)] blur-[100px]" aria-hidden />
       <FloatingParticles />
-      <div className="absolute right-[8%] top-1/2 hidden h-72 w-72 -translate-y-1/2 rounded-full border border-white/20 bg-white/10 shadow-[0_0_100px_rgba(255,255,255,0.22)] backdrop-blur-sm lg:block">
+      <CTAAmbientMotes />
+      <div className="absolute right-[6%] top-1/2 hidden h-[min(18rem,40vw)] w-[min(18rem,40vw)] max-h-80 max-w-80 -translate-y-1/2 rounded-full border border-white/25 bg-white/[0.09] shadow-[0_0_120px_rgba(192,132,252,0.35),0_0_80px_rgba(255,255,255,0.12)] backdrop-blur-md lg:block">
         <div className="absolute inset-8 rounded-full border border-white/20 bg-white/10" />
         <div className="absolute left-10 top-12 h-5 w-5 rounded-full bg-white/45" />
         <div className="absolute right-12 top-20 h-8 w-8 rounded-full bg-violet-200/45" />
@@ -390,7 +439,10 @@ function FinalCTA() {
         <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-violet-200">Your journey is unique</p>
         <h2 className="max-w-[560px] font-serif text-4xl leading-tight tracking-[-0.045em] sm:text-6xl">Your insights should be too.</h2>
         <p className="mt-6 max-w-[420px] text-sm leading-7 text-white/78">Start your free assessment and unlock your personalized GLP-1 intelligence.</p>
-        <button className="mt-9 inline-flex h-13 items-center gap-3 rounded-xl bg-white px-7 py-4 text-sm font-bold text-[#5b21b6] shadow-xl transition hover:-translate-y-0.5">
+        <button
+          type="button"
+          className="mt-10 inline-flex h-14 items-center gap-3 rounded-xl bg-white px-8 py-4 text-sm font-bold text-[#5b21b6] shadow-[0_24px_60px_rgba(255,255,255,0.2),inset_0_1px_0_rgba(255,255,255,0.95)] transition duration-500 ease-out hover:-translate-y-0.5 hover:shadow-[0_28px_72px_rgba(255,255,255,0.28)] motion-reduce:transition-none"
+        >
           Start Free Assessment <ArrowRight className="h-4 w-4" />
         </button>
         <div className="mt-6 flex flex-wrap gap-6 text-xs text-white/75">
@@ -408,16 +460,60 @@ function CheckIcon({ light = false }: { light?: boolean }) {
 
 function MiniMetric({ value, label }: { value: string; label: string }) {
   return (
-    <div className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-white shadow-lg backdrop-blur-xl">
+    <div className="rounded-2xl border border-white/28 bg-white/[0.14] px-4 py-3 text-white shadow-[0_22px_50px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-xl">
       <p className="text-sm font-bold sm:text-lg">{value}</p>
       <p className="mt-1 text-[11px] text-white/65">{label}</p>
     </div>
   );
 }
 
+function HeroAmbientMotes() {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+      {[...Array(14)].map((_, i) => (
+        <motion.span
+          key={i}
+          className="absolute rounded-full bg-white/30 shadow-[0_0_14px_rgba(255,255,255,0.28)]"
+          style={{
+            width: `${2 + (i % 3)}px`,
+            height: `${2 + (i % 3)}px`,
+            left: `${(i * 11 + 7) % 100}%`,
+            top: `${(i * 17 + 11) % 95}%`,
+          }}
+          animate={{ y: [0, -8, 0], opacity: [0.12, 0.4, 0.12] }}
+          transition={{ duration: 10 + (i % 6), repeat: Infinity, ease: "easeInOut", delay: i * 0.31 }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function CTAAmbientMotes() {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+      {[...Array(16)].map((_, i) => (
+        <motion.span
+          key={`cta-${i}`}
+          className="absolute rounded-full bg-violet-200/40 shadow-[0_0_22px_rgba(196,181,253,0.45)]"
+          style={{
+            width: `${3 + (i % 4)}px`,
+            height: `${3 + (i % 4)}px`,
+            left: `${(i * 13 + 5) % 98}%`,
+            top: `${(i * 19 + 9) % 92}%`,
+          }}
+          animate={{ y: [0, -12, 0], opacity: [0.18, 0.55, 0.18] }}
+          transition={{ duration: 12 + (i % 5), repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function MetricCard({ className, label, value, suffix, note, compact }: { className?: string; label: string; value: string; suffix: string; note: string; compact?: boolean }) {
   return (
-    <div className={`absolute z-20 rounded-2xl border border-white/35 bg-white/13 p-4 text-white shadow-xl backdrop-blur-xl ${compact ? "w-[180px]" : "w-[210px]"} ${className ?? ""}`}>
+    <div
+      className={`absolute z-20 rounded-2xl border border-white/45 bg-white/[0.18] p-4 text-white shadow-[0_28px_70px_rgba(25,20,80,0.4),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-xl ${compact ? "w-[180px]" : "w-[210px]"} ${className ?? ""}`}
+    >
       <p className="text-[11px] font-semibold text-white/72">{label}</p>
       <p className="mt-2 font-serif text-3xl font-semibold tracking-[-0.04em]">{value} <span className="text-base font-medium">{suffix}</span></p>
       <p className="mt-1 text-[11px] text-cyan-100/80">{note}</p>
@@ -431,15 +527,15 @@ function FloatingParticles() {
       {[...Array(18)].map((_, i) => (
         <motion.span
           key={i}
-          className="absolute rounded-full bg-white/45 shadow-[0_0_24px_rgba(255,255,255,0.55)]"
+          className="absolute rounded-full bg-white/40 shadow-[0_0_22px_rgba(255,255,255,0.4)]"
           style={{
-            width: `${6 + (i % 5) * 5}px`,
-            height: `${6 + (i % 5) * 5}px`,
+            width: `${5 + (i % 5) * 4}px`,
+            height: `${5 + (i % 5) * 4}px`,
             left: `${(i * 17) % 96}%`,
             top: `${(i * 23) % 88}%`,
           }}
-          animate={{ y: [0, -18, 0], opacity: [0.25, 0.75, 0.25] }}
-          transition={{ duration: 4 + (i % 4), repeat: Infinity, delay: i * 0.17 }}
+          animate={{ y: [0, -12, 0], opacity: [0.18, 0.48, 0.18] }}
+          transition={{ duration: 9 + (i % 5), repeat: Infinity, ease: "easeInOut", delay: i * 0.24 }}
         />
       ))}
     </div>
@@ -460,10 +556,10 @@ function DNAHelix() {
 
 function WaveGrid() {
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[420px] opacity-70">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.18),transparent_45%),radial-gradient(ellipse_at_65%_60%,rgba(139,92,246,0.20),transparent_50%)]" />
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[480px] opacity-[0.78]">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.22),transparent_42%),radial-gradient(ellipse_at_65%_58%,rgba(139,92,246,0.24),transparent_48%),radial-gradient(ellipse_at_30%_70%,rgba(224,231,255,0.35),transparent_55%)]" />
       <div
-        className="absolute inset-x-[-10%] bottom-[-26%] h-[280px] rotate-[-2deg] rounded-[50%] opacity-40"
+        className="absolute inset-x-[-10%] bottom-[-28%] h-[320px] rotate-[-2deg] rounded-[50%] opacity-45"
         style={{
           backgroundImage:
             "radial-gradient(circle, rgba(124,58,237,.24) 1px, transparent 1px)",
@@ -498,7 +594,9 @@ function CardVisual({ type }: { type: string }) {
 
 function ReportPage({ className, title }: { className?: string; title: string }) {
   return (
-    <div className={`absolute h-[260px] w-[190px] rounded-2xl border border-violet-100 bg-white/70 p-5 shadow-[0_20px_70px_rgba(80,70,150,0.13)] backdrop-blur-xl ${className ?? ""}`}>
+    <div
+      className={`absolute h-[270px] w-[198px] rounded-2xl border border-white/75 bg-gradient-to-br from-white/82 to-white/58 p-5 shadow-[0_28px_88px_rgba(80,65,150,0.18),inset_0_1px_0_rgba(255,255,255,0.92)] backdrop-blur-xl ${className ?? ""}`}
+    >
       <p className="text-[10px] font-bold uppercase tracking-widest text-violet-400">Hormoscale</p>
       <h4 className="mt-4 font-serif text-lg font-semibold">{title}</h4>
       <div className="mt-6 space-y-3">
@@ -511,10 +609,10 @@ function ReportPage({ className, title }: { className?: string; title: string })
 
 function ReportCover() {
   return (
-    <div className="absolute left-1/2 top-8 z-10 h-[340px] w-[235px] -translate-x-1/2 rounded-[1.6rem] border border-white/75 bg-[linear-gradient(145deg,rgba(255,255,255,0.86),rgba(238,232,255,0.72))] p-7 shadow-[0_30px_90px_rgba(80,70,150,0.18)] backdrop-blur-xl">
+    <div className="absolute left-1/2 top-6 z-10 h-[400px] w-[268px] -translate-x-1/2 rounded-[1.75rem] border border-white/90 bg-[linear-gradient(152deg,rgba(255,255,255,0.92),rgba(238,232,255,0.78),rgba(236,253,250,0.35))] p-8 shadow-[0_44px_120px_rgba(65,50,140,0.26),0_0_100px_rgba(167,139,250,0.2),inset_0_1px_0_rgba(255,255,255,0.95)] ring-1 ring-white/50 backdrop-blur-[20px]">
       <p className="text-[11px] font-bold tracking-tight text-[#6d28d9]">✦ hormoscale</p>
-      <h3 className="mt-8 font-serif text-3xl leading-tight tracking-[-0.04em]">Clinical Intelligence Report</h3>
-      <div className="absolute bottom-7 left-7 right-7 h-36 rounded-[1.25rem] bg-[radial-gradient(circle_at_52%_44%,rgba(124,58,237,.25),transparent_38%),radial-gradient(circle_at_68%_60%,rgba(34,211,238,.24),transparent_40%),rgba(255,255,255,.35)]" />
+      <h3 className="mt-9 font-serif text-[1.85rem] leading-[1.12] tracking-[-0.04em] text-[#161044] sm:text-[2rem]">Clinical Intelligence Report</h3>
+      <div className="absolute bottom-8 left-8 right-8 h-40 rounded-[1.35rem] border border-white/45 bg-[radial-gradient(circle_at_48%_42%,rgba(124,58,237,0.28),transparent_40%),radial-gradient(circle_at_70%_58%,rgba(34,211,238,0.26),transparent_42%),linear-gradient(160deg,rgba(255,255,255,0.5),rgba(237,233,254,0.25))] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]" />
     </div>
   );
 }

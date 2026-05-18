@@ -57,6 +57,15 @@ export function LandingFooter() {
       />
 
       <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[min(280px,35vh)]"
+        aria-hidden
+        style={{
+          background:
+            "radial-gradient(ellipse 100% 100% at 50% 0%, rgba(237,233,254,0.12), rgba(99,102,241,0.05) 40%, transparent 68%)",
+        }}
+      />
+
+      <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[min(320px,45vh)]"
         aria-hidden
         style={{

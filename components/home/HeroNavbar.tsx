@@ -85,46 +85,62 @@ export default function HeroNavbar() {
         } ${
           useSolidBar
             ? "border-b border-black/5 bg-white/95 shadow-[0_10px_30px_rgba(20,20,40,0.06)] backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent shadow-none"
+            : "border-b border-white/18 bg-white/14 shadow-[0_10px_36px_rgba(124,58,237,0.06)] backdrop-blur-xl"
         }`}
       >
         <div className="relative mx-auto flex h-[72px] w-[calc(100%-24px)] max-w-[1480px] items-center px-6 md:w-[calc(100%-48px)] lg:px-10 xl:px-12">
           <a
             href="#"
-            className={`relative z-[101] flex shrink-0 items-center gap-4 transition-colors duration-200 ${
-              useSolidBar ? "text-[#0B0B14]" : "text-[#121044]"
+            className={`relative z-[101] flex shrink-0 items-center gap-3 transition-colors duration-200 ${
+              useSolidBar ? "text-[#0B0B14]" : "text-[#0F172A]"
             }`}
           >
-            <span className="text-[#6e43ff]">✦</span>
-            <span className="text-[22px] font-semibold tracking-[0.24em]">HORMOSCALE</span>
+            <svg className="size-7 shrink-0 text-[#7c5cff]" viewBox="0 0 32 32" aria-hidden>
+              <path
+                fill="currentColor"
+                d="M16 2.5 28.5 9.75v12.5L16 29.5 3.5 22.25v-12.5L16 2.5zm0 3.2L7.2 11.6v8.8L16 26.3l8.8-5.9v-8.8L16 5.7z"
+              />
+            </svg>
+            <span className="text-[19px] font-semibold tracking-[-0.02em] lowercase sm:text-[20px]">hormoscale</span>
           </a>
 
           <nav
-            className={`absolute left-1/2 top-1/2 z-[100] hidden -translate-x-1/2 -translate-y-1/2 items-center gap-10 text-[12px] font-semibold uppercase tracking-[0.1em] transition-colors duration-200 lg:flex xl:gap-12 xl:text-[13px] ${
-              useSolidBar ? "text-[#0B0B14]" : "text-[#18134d]"
+            className={`absolute left-1/2 top-1/2 z-[100] hidden -translate-x-1/2 -translate-y-1/2 items-center gap-7 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors duration-200 lg:flex xl:gap-9 xl:text-[12px] ${
+              useSolidBar ? "text-[#0B0B14]" : "text-[#64748B]"
             }`}
             aria-label="Primary"
           >
             {(
               [
-                ["How it works", "#"],
                 ["Tools", "#tools"],
-                ["Blog", "#"],
+                ["How It Works", "#"],
+                ["Science", "#"],
                 ["About", "#"],
+                ["Resources", "#"],
               ] as const
             ).map(([item, href]) => (
-              <a key={item} href={href} className="whitespace-nowrap transition hover:text-[#5b2fe8]">
+              <a key={item} href={href} className="whitespace-nowrap transition hover:text-[#7C3AED]">
                 {item}
               </a>
             ))}
           </nav>
 
-          <div className="relative z-[101] ml-auto flex items-center gap-1.5">
+          <div className="relative z-[101] ml-auto flex items-center gap-2 sm:gap-3">
+            <a
+              href="#"
+              className={`hidden items-center rounded-xl px-4 py-2.5 text-[13px] font-semibold transition lg:inline-flex ${
+                useSolidBar
+                  ? "bg-[#f1f3f7] text-[#0c1629] hover:bg-[#e8ebf2]"
+                  : "bg-white/55 text-[#0c1629] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] ring-1 ring-white/45 hover:bg-white/75"
+              }`}
+            >
+              Log in
+            </a>
             <a
               href="#tools"
-              className="relative hidden items-center gap-2 rounded-xl bg-[#2F0A90] px-5 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:bg-[#260875] lg:inline-flex"
+              className="relative hidden items-center gap-2 rounded-xl bg-[#5B21B6] px-5 py-2.5 text-[13px] font-bold text-white shadow-[0_14px_32px_rgba(91,33,182,0.28)] transition-all duration-200 hover:bg-[#6d28d9] hover:shadow-[0_18px_40px_rgba(91,33,182,0.34)] lg:inline-flex"
             >
-              Launch Calculator
+              Start Free Assessment
               <ArrowRight className="size-4 shrink-0" />
             </a>
 
@@ -176,8 +192,13 @@ export default function HeroNavbar() {
             className="flex shrink-0 items-center gap-3 text-[#121044] transition-colors hover:text-[#0B0B14]"
             onClick={() => setMenuOpen(false)}
           >
-            <span className="text-[#6e43ff]">✦</span>
-            <span className="text-[17px] font-semibold tracking-[0.22em]">HORMOSCALE</span>
+            <svg className="size-6 shrink-0 text-[#7c5cff]" viewBox="0 0 32 32" aria-hidden>
+              <path
+                fill="currentColor"
+                d="M16 2.5 28.5 9.75v12.5L16 29.5 3.5 22.25v-12.5L16 2.5zm0 3.2L7.2 11.6v8.8L16 26.3l8.8-5.9v-8.8L16 5.7z"
+              />
+            </svg>
+            <span className="text-[17px] font-semibold tracking-[-0.02em] lowercase">hormoscale</span>
           </a>
           <button
             type="button"

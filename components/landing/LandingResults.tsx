@@ -7,7 +7,7 @@ import { landingShellClass } from "./landingShell";
 const ACCENT = "#00EAE4";
 
 const glass =
-  "rounded-[22px] border border-white/[0.11] bg-[linear-gradient(168deg,rgba(255,255,255,0.088)_0%,rgba(255,255,255,0.032)_45%,rgba(255,255,255,0.018)_100%)] shadow-[0_28px_90px_rgba(0,0,0,0.52),0_0_80px_rgba(0,214,201,0.06),inset_0_1px_0_rgba(255,255,255,0.12),inset_0_-1px_0_rgba(0,0,0,0.2)] backdrop-blur-[22px] backdrop-saturate-150";
+  "rounded-[22px] border border-white/[0.14] bg-[linear-gradient(168deg,rgba(255,255,255,0.10)_0%,rgba(255,255,255,0.038)_46%,rgba(237,233,254,0.045)_100%)] shadow-[0_32px_100px_rgba(0,0,0,0.46),0_0_72px_rgba(0,214,201,0.08),inset_0_1px_0_rgba(255,255,255,0.15),inset_0_-1px_0_rgba(0,0,0,0.18)] backdrop-blur-[26px] backdrop-saturate-[1.35]";
 function ResultsAreaChart() {
   const w = 380;
   const h = 128;
@@ -138,6 +138,14 @@ export function LandingResults() {
             background:
               "radial-gradient(ellipse 78% 65% at 50% 52%, transparent 0%, transparent 40%, rgba(0,0,0,0.48) 100%)",
           }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.14] mix-blend-soft-light"
+          style={{
+            background:
+              "radial-gradient(ellipse 65% 50% at 18% 35%, rgba(139,92,246,0.35), transparent 55%), radial-gradient(ellipse 60% 48% at 82% 65%, rgba(45,212,191,0.18), transparent 58%)",
+          }}
+          aria-hidden
         />
       </div>
 

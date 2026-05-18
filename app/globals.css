@@ -205,6 +205,74 @@ body {
   }
 }
 
+/* Homepage hero — soft lavender projection sweeps behind metric cards */
+@keyframes heroProjectionDrift {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(14px);
+    opacity: 0.85;
+  }
+}
+
+.hi-hero-projection-sweep {
+  animation: heroProjectionDrift 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hi-hero-projection-sweep {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+.hi-hero-metric-card {
+  border: 1px solid rgba(139, 92, 246, 0.14);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 10px 40px rgba(124, 58, 237, 0.08),
+    0 24px 56px rgba(91, 33, 182, 0.06),
+    0 2px 10px rgba(255, 255, 255, 0.8) inset,
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+}
+
+/* Luxury biotech glass — homepage cards */
+.lux-biotech-glass {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(139, 92, 246, 0.12);
+  box-shadow:
+    0 10px 40px rgba(124, 58, 237, 0.08),
+    0 2px 10px rgba(255, 255, 255, 0.8) inset;
+  backdrop-filter: blur(18px);
+}
+
+@keyframes heroLightStreakFloat {
+  0%,
+  100% {
+    transform: translateX(0) translateY(0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateX(-14px) translateY(3px);
+    opacity: 0.3;
+  }
+}
+
+.hi-hero-light-streak {
+  animation: heroLightStreakFloat 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hi-hero-light-streak {
+    animation: none;
+    opacity: 0.24;
+  }
+}
+
 /* ------------------------------------------------------------------
    Hormoscale Intelligence landing — premium motion
 ------------------------------------------------------------------ */

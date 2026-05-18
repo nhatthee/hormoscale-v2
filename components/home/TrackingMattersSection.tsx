@@ -33,22 +33,28 @@ const trackingBenefits = [
 export default function TrackingMattersSection() {
   return (
     <section
-      className={`${dmSans.className} relative overflow-hidden bg-[linear-gradient(180deg,#faf8ff_0%,#f3ecff_38%,#ffffff_100%)] py-20 sm:py-24`}
+      className={`${dmSans.className} relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fbfaff_32%,#f7f4ff_72%,#faf8ff_100%)] py-20 sm:py-24`}
     >
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+        className="pointer-events-none absolute inset-0 opacity-90"
         aria-hidden
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 80% 50% at 20% 0%, rgba(196,181,253,0.35), transparent 55%), radial-gradient(ellipse 70% 45% at 85% 100%, rgba(233,213,255,0.4), transparent 60%)",
+            "radial-gradient(ellipse 85% 55% at 15% 12%, rgba(237,233,254,0.45), transparent 58%), radial-gradient(ellipse 75% 50% at 92% 88%, rgba(221,214,254,0.35), transparent 62%)",
         }}
       />
-      <div className="pointer-events-none absolute -left-24 top-[-80px] size-[340px] rounded-full bg-[#a484ff]/22 blur-3xl" aria-hidden />
-      <div className="pointer-events-none absolute -right-16 bottom-0 size-[280px] rounded-full bg-[#c4b5fd]/25 blur-3xl" aria-hidden />
-
-      <div className="absolute left-[-60px] top-[-20px] hidden opacity-30 lg:block">
-        <img src="/images/molecule-bg.png" alt="" className="w-[300px]" />
-      </div>
+      <div className="pointer-events-none absolute -left-24 top-[-80px] size-[340px] rounded-full bg-[radial-gradient(circle,rgba(196,181,253,0.18),transparent_70%)] blur-3xl" aria-hidden />
+      <div className="pointer-events-none absolute -right-16 bottom-0 size-[280px] rounded-full bg-[radial-gradient(circle,rgba(233,213,255,0.2),transparent_72%)] blur-3xl" aria-hidden />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.2] mix-blend-multiply"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(139,92,246,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.03) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+          maskImage: "linear-gradient(180deg, black 0%, black 70%, transparent 100%)",
+        }}
+        aria-hidden
+      />
 
       <div className="relative mx-auto grid max-w-[1400px] gap-12 px-6 sm:gap-14 sm:px-8 lg:grid-cols-[0.85fr_1.65fr] lg:gap-16">
         <div className="lg:pt-2">
@@ -72,7 +78,7 @@ export default function TrackingMattersSection() {
           {trackingBenefits.map((item) => (
             <div
               key={item.title}
-              className="group relative rounded-[28px] border border-white/55 bg-white/28 p-6 shadow-[0_20px_56px_rgba(76,29,149,0.08),0_6px_20px_rgba(15,23,42,0.04),inset_0_1px_0_rgba(255,255,255,0.75)] ring-1 ring-violet-200/30 backdrop-blur-xl transition-all duration-500 ease-out hover:-translate-y-1 hover:border-violet-200/50 hover:bg-white/40 hover:shadow-[0_28px_72px_rgba(124,58,237,0.12),0_10px_32px_rgba(15,23,42,0.06)] motion-reduce:translate-y-0 motion-reduce:hover:translate-y-0"
+              className="group relative rounded-[28px] border border-[rgba(139,92,246,0.12)] bg-[rgba(255,255,255,0.72)] p-6 shadow-[0_10px_40px_rgba(124,58,237,0.08),0_2px_10px_rgba(255,255,255,0.82)_inset] backdrop-blur-[18px] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[rgba(139,92,246,0.18)] hover:shadow-[0_16px_52px_rgba(124,58,237,0.1),0_2px_10px_rgba(255,255,255,0.88)_inset] motion-reduce:translate-y-0 motion-reduce:hover:translate-y-0"
             >
               <div
                 className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.35),transparent_70%)] opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-100"

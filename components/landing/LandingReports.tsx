@@ -3,6 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import { BiotechAmbientFields } from "./BiotechAmbientFields";
 import { FadeIn } from "./FadeIn";
+import { LandingAtmosphere } from "./LandingAtmosphere";
 import { landingShellClass } from "./landingShell";
 
 const reports = [
@@ -37,19 +38,33 @@ export function LandingReports() {
       className="relative scroll-mt-24 overflow-hidden py-28 text-[#0B1220] sm:py-32 lg:py-40"
       style={{
         background:
-          "linear-gradient(180deg, #FFFFFF 0%, #FBFDFD 45%, #F9FBFB 100%)",
+          "linear-gradient(180deg, rgba(255,255,255,0.99) 0%, #fdfcff 35%, #f8f4ff 62%, #f5faf9 100%)",
       }}
     >
-      <div className="pointer-events-none absolute inset-0 opacity-[0.3]" aria-hidden>
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#02050a]/30 via-transparent to-transparent sm:h-40"
+        aria-hidden
+      />
+      <div className="pointer-events-none absolute inset-0 opacity-[0.5]" aria-hidden>
         <div
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(rgba(148, 163, 184, 0.12) 0.5px, transparent 0.6px)",
+              "radial-gradient(rgba(148, 163, 184, 0.11) 0.5px, transparent 0.6px)",
             backgroundSize: "30px 30px",
           }}
         />
       </div>
+      <div className="pointer-events-none absolute inset-0 opacity-60" aria-hidden>
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 95% 55% at 50% 0%, rgba(237,233,254,0.45), transparent 55%), radial-gradient(ellipse 65% 45% at 15% 70%, rgba(196,181,253,0.1), transparent 52%)",
+          }}
+        />
+      </div>
+      <LandingAtmosphere variant="default" />
       <BiotechAmbientFields />
 
       <div className={`relative ${landingShellClass}`}>
@@ -77,7 +92,11 @@ export function LandingReports() {
         <div id="reports-grid" className="mt-20 grid gap-10 md:grid-cols-3 lg:mt-24 lg:gap-9">
           {reports.map((r, i) => (
             <FadeIn key={r.title} delay={i * 0.06}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/78 bg-[#FAFBFC] shadow-[0_26px_72px_rgba(15,23,42,0.075),0_1px_0_rgba(255,255,255,0.88)_inset] transition hover:border-[#00D6C9]/34 hover:shadow-[0_32px_88px_rgba(0,168,158,0.14)]">
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/75 bg-gradient-to-br from-white/95 via-[#FAFBFC] to-[#f5f0ff]/90 shadow-[0_30px_85px_rgba(91,33,182,0.08),0_0_56px_rgba(0,214,201,0.05),0_1px_0_rgba(255,255,255,0.92)_inset] backdrop-blur-[10px] transition duration-500 ease-out hover:border-[#00D6C9]/32 hover:shadow-[0_38px_95px_rgba(0,168,158,0.12),0_0_72px_rgba(167,139,250,0.07)]">
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(ellipse_90%_80%_at_50%_100%,rgba(20,227,214,0.05),transparent_65%)] opacity-90"
+                  aria-hidden
+                />
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br">
                   <div className={`absolute inset-0 bg-gradient-to-br ${r.image}`} />
                   <div
@@ -100,7 +119,7 @@ export function LandingReports() {
                     </span>
                   ) : null}
                 </div>
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <div className="relative flex flex-1 flex-col p-6 sm:p-7">
                   <h3 className="text-[18px] font-semibold leading-[1.28] tracking-[-0.018em] transition group-hover:text-[#00a89e]">
                     {r.title}
                   </h3>

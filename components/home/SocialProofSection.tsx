@@ -31,7 +31,8 @@ export default function SocialProofSection() {
       aria-label="Member testimonials"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute left-1/2 top-[28%] h-[min(52vmin,420px)] w-[min(92vw,820px)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.045),transparent_72%)] blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_95%_70%_at_50%_15%,rgba(245,243,255,0.65),transparent_52%),radial-gradient(ellipse_80%_55%_at_80%_85%,rgba(237,233,254,0.35),transparent_58%)]" />
+        <div className="absolute left-1/2 top-[28%] h-[min(52vmin,420px)] w-[min(92vw,820px)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(196,181,253,0.08),transparent_72%)] blur-3xl" />
         <div className="absolute bottom-[12%] right-[5%] h-[min(40vmin,320px)] w-[min(70vw,520px)] rounded-full bg-[radial-gradient(circle_at_60%_50%,rgba(100,116,139,0.05),transparent_68%)] blur-3xl" />
         <div
           className="editorial-testimonial-ambient absolute left-1/2 top-[42%] h-[min(48vmin,380px)] w-[min(85vw,760px)] -translate-x-1/2 -translate-y-1/2 rounded-[48%] bg-[radial-gradient(ellipse_at_45%_45%,rgba(196,181,253,0.07),transparent_70%)] blur-3xl"
@@ -58,7 +59,7 @@ export default function SocialProofSection() {
 
         <div className="relative mx-auto mt-14 min-h-[220px] w-full max-w-[760px] sm:min-h-[200px] lg:mt-16">
           <div
-            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[min(100%,340px)] w-[min(100%,720px)] -translate-x-1/2 -translate-y-1/2 rounded-[36px] border border-white/50 bg-[rgba(255,255,255,0.42)] backdrop-blur-[12px]"
+            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[min(100%,340px)] w-[min(100%,720px)] -translate-x-1/2 -translate-y-1/2 rounded-[36px] border border-[rgba(139,92,246,0.1)] bg-[rgba(255,255,255,0.62)] shadow-[0_10px_40px_rgba(124,58,237,0.06),0_2px_10px_rgba(255,255,255,0.75)_inset] backdrop-blur-[18px]"
             aria-hidden
           />
 

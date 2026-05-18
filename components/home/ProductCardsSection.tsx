@@ -287,7 +287,7 @@ const proteinNutrientTone: Record<
 
 /** Shared product image / video frame — 16:9, clinical glass rim. */
 const productImageFrameClass =
-  "relative mt-9 aspect-[16/9] w-full min-h-0 shrink-0 overflow-hidden rounded-[24px] border border-[rgba(124,58,237,0.08)] bg-[rgba(248,245,255,0.55)] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]";
+  "relative mt-9 aspect-[16/9] w-full min-h-0 shrink-0 overflow-hidden rounded-[24px] border border-[rgba(139,92,246,0.1)] bg-[rgba(248,245,255,0.55)] shadow-[0_8px_36px_rgba(124,58,237,0.06),inset_0_1px_0_rgba(255,255,255,0.88),inset_0_0_0_1px_rgba(255,255,255,0.4)]";
 
 const productImageClass = "rounded-[24px] object-cover object-center";
 
@@ -468,7 +468,7 @@ const toolkitAmbientDust: { left: number; top: number; delay: number }[] = [
 ];
 
 const glassProductCard =
-  "relative overflow-hidden rounded-[32px] border border-[rgba(124,58,237,0.10)] bg-[rgba(255,255,255,0.86)] shadow-[0_24px_70px_rgba(15,23,42,0.08),0_8px_24px_rgba(124,58,237,0.06),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-[20px] backdrop-saturate-[120%] transition-all duration-[350ms] ease-out motion-reduce:translate-y-0 motion-reduce:hover:translate-y-0 hover:-translate-y-[6px] hover:border-[rgba(124,58,237,0.16)] hover:shadow-[0_30px_90px_rgba(15,23,42,0.11),0_12px_32px_rgba(124,58,237,0.09),inset_0_1px_0_rgba(255,255,255,0.9)]";
+  "relative overflow-hidden rounded-[32px] border border-[rgba(139,92,246,0.12)] bg-[rgba(255,255,255,0.78)] shadow-[0_10px_40px_rgba(124,58,237,0.08),0_28px_72px_rgba(91,33,182,0.04),0_2px_10px_rgba(255,255,255,0.8)_inset] backdrop-blur-[18px] backdrop-saturate-[120%] transition-all duration-[350ms] ease-out motion-reduce:translate-y-0 motion-reduce:hover:translate-y-0 hover:-translate-y-[6px] hover:border-[rgba(139,92,246,0.18)] hover:shadow-[0_14px_48px_rgba(124,58,237,0.1),0_36px_88px_rgba(91,33,182,0.06),0_2px_10px_rgba(255,255,255,0.88)_inset]";
 
 const glassFeatured = glassProductCard;
 
@@ -611,7 +611,8 @@ export default function ProductCardsSection() {
       className="bi-toolkit-section relative isolate scroll-mt-[88px] overflow-hidden bg-[#FFFFFF] px-5 pb-16 pt-8 md:px-8 md:pb-20 md:pt-10 lg:px-10 lg:pb-24 lg:pt-12"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-        <div className="absolute -left-[10%] top-[-12%] h-[min(56vw,440px)] w-[min(88vw,720px)] rounded-full bg-[radial-gradient(ellipse_at_40%_35%,rgba(139,92,246,0.055),transparent_70%)] blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_120%_80%_at_50%_-10%,rgba(245,243,255,0.55),transparent_50%),radial-gradient(ellipse_90%_60%_at_100%_50%,rgba(237,233,254,0.22),transparent_55%)]" />
+        <div className="absolute -left-[10%] top-[-12%] h-[min(56vw,440px)] w-[min(88vw,720px)] rounded-full bg-[radial-gradient(ellipse_at_40%_35%,rgba(196,181,253,0.07),transparent_70%)] blur-3xl" />
         <div className="absolute -right-[8%] bottom-[-8%] h-[min(48vw,380px)] w-[min(72vw,560px)] rounded-full bg-[radial-gradient(ellipse_at_60%_60%,rgba(100,116,139,0.06),transparent_68%)] blur-3xl" />
         <div
           className="absolute inset-0 opacity-[0.35]"
@@ -645,7 +646,7 @@ export default function ProductCardsSection() {
         </div>
 
         <div
-          className="relative mt-12 rounded-2xl border border-[rgba(124,58,237,0.08)] bg-[rgba(255,255,255,0.82)] py-8 shadow-[0_18px_50px_rgba(15,23,42,0.06)] backdrop-blur-md md:mt-14 md:py-9 lg:mt-16 lg:py-10"
+          className="relative mt-12 rounded-2xl border border-[rgba(139,92,246,0.12)] bg-[rgba(255,255,255,0.76)] py-8 shadow-[0_10px_40px_rgba(124,58,237,0.07),0_2px_10px_rgba(255,255,255,0.75)_inset] backdrop-blur-[18px] md:mt-14 md:py-9 lg:mt-16 lg:py-10"
           aria-label="Trust and quality indicators"
         >
           <div className="mx-auto flex max-w-[1200px] flex-col divide-y divide-slate-200/70 md:flex-row md:divide-x md:divide-y-0 md:px-4">
