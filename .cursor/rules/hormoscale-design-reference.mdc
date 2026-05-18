@@ -1,0 +1,33 @@
+---
+description: Hormoscale UI design lock — always match public/references/hormoscale-reference-v1.png
+globs: components/home/**/*.tsx,components/landing/**/*.tsx,app/page.tsx,app/hormoscale-intelligence/**/*.tsx,app/globals.css
+alwaysApply: false
+---
+
+# Hormoscale design reference (permanent lock)
+
+**Source of truth:** `public/references/hormoscale-reference-v1.png`
+
+Before any visual, layout, spacing, color, or typography change on Hormoscale marketing UI, **open and follow this image**. If uncertain, match the reference more closely — do not invent a new direction.
+
+**Atmosphere system:** `components/landing/CinematicEnvironment.tsx` + `hi-energy-glow` / `hi-volumetric-panel` in `app/globals.css`. Sections use translucent overlays — avoid solid white section backgrounds that break continuous haze.
+
+## Required direction
+
+- Bright **lavender + mint** clinical biotech atmosphere (not dark, not neon)
+- **Cinematic** hero: open environment, glass projection plane, purple/teal trajectories, floating metric cards, soft DNA/molecular accents — not a boxed dashboard card
+- Layered **white → lavender haze → mint glow** backgrounds; soft bokeh/particles; restrained depth
+- **Editorial typography:** large calm headlines; *your progress* in Instrument Serif italic purple
+- **Projection timeline:** thin elegant curve, lavender/mint wave fill, small glowing milestone dots, compact height
+- **Glass intelligence cards:** soft borders, internal glow, detailed mini charts (3 pillars only)
+- **Layered report preview:** stacked translucent sheets, molecular cover, clinical UI details
+- **Final CTA:** deep purple cinematic panel, white type, glowing molecular orb (right), soft bloom
+- **Spacing:** premium breathing room without large empty dead zones between sections
+
+## Do not drift into
+
+Generic SaaS, dark cyberpunk, crypto/AI startup, gaming UI, supplement funnel, noisy dashboard, over-glassmorphism, neon concept art.
+
+## Scope
+
+Applies to homepage (`components/home/`), intelligence landing (`components/landing/`, `app/hormoscale-intelligence/`), and related global styles. Do not change production homepage/hero unless explicitly requested.
