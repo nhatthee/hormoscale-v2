@@ -1,6 +1,10 @@
+"use client";
+
 import {
   ArrowRight,
   BadgeCheck,
+  ChevronLeft,
+  ChevronRight,
   FlaskConical,
   Leaf,
   Lock,
@@ -8,7 +12,15 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
+import { DM_Sans } from "next/font/google";
 import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 type ProductCard = {
   number: string;
@@ -18,6 +30,7 @@ type ProductCard = {
   subtitle: string;
   description: string;
   image: string;
+  anchorId: string;
 };
 
 const products: ProductCard[] = [
@@ -30,6 +43,7 @@ const products: ProductCard[] = [
     description:
       "AI models your weight loss trajectory based on your biology, dosage plan, and adherence factors.",
     image: "/images/product-projection.png",
+    anchorId: "glp1-weight-projection",
   },
   {
     number: "02",
@@ -40,6 +54,7 @@ const products: ProductCard[] = [
     description:
       "Our algorithm analyzes key drivers to predict plateau risk and keep your progress on track.",
     image: "/images/product-plateau-risk.png",
+    anchorId: "plateau-risk-analysis",
   },
   {
     number: "03",
@@ -50,6 +65,7 @@ const products: ProductCard[] = [
     description:
       "Precision nutrition planning based on your lean mass, goals, and GLP-1 protocol phase.",
     image: "/images/product-nutrition.png",
+    anchorId: "protein-macro-planner",
   },
 ];
 
@@ -287,7 +303,17 @@ const proteinNutrientTone: Record<
 
 /** Shared product image / video frame — 16:9, clinical glass rim. */
 const productImageFrameClass =
-  "relative mt-9 aspect-[16/9] w-full min-h-0 shrink-0 overflow-hidden rounded-[24px] border border-[rgba(139,92,246,0.1)] bg-[rgba(248,245,255,0.55)] shadow-[0_8px_36px_rgba(124,58,237,0.06),inset_0_1px_0_rgba(255,255,255,0.88),inset_0_0_0_1px_rgba(255,255,255,0.4)]";
+  "relative mt-9 aspect-[16/9] w-full min-h-0 shrink-0 overflow-hidden rounded-[24px] border border-[rgba(139,92,246,0.1)] bg-[#FFFFFF] shadow-[0_8px_36px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.88),inset_0_0_0_1px_rgba(255,255,255,0.4)]";
+
+const productImageFrameSupportClass =
+  "relative mt-5 aspect-[16/9] w-full min-h-[220px] shrink-0 overflow-hidden rounded-[24px] border border-[rgba(139,92,246,0.1)] bg-[#FFFFFF] shadow-[0_8px_36px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.88),inset_0_0_0_1px_rgba(255,255,255,0.4)] sm:mt-6 sm:min-h-[260px] lg:min-h-[280px]";
+
+/** Mobile/tablet carousel slide — equal image frame; restores featured sizing on lg+. */
+const productImageFrameCarouselClass =
+  "relative mt-5 aspect-[16/9] w-full min-h-[260px] shrink-0 overflow-hidden rounded-[24px] border border-[rgba(139,92,246,0.1)] bg-[#FFFFFF] shadow-[0_8px_36px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.88),inset_0_0_0_1px_rgba(255,255,255,0.4)] sm:mt-6 lg:mt-9 lg:min-h-0";
+
+const productImageFrameHorizontalClass =
+  "relative h-full w-full min-h-[260px] overflow-hidden rounded-[26px] border border-[rgba(139,92,246,0.10)] bg-[#FFFFFF] shadow-[0_8px_36px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.88),inset_0_0_0_1px_rgba(255,255,255,0.4)] lg:min-h-[420px]";
 
 const productImageClass = "rounded-[24px] object-cover object-center";
 
@@ -295,13 +321,17 @@ function ProductCardVisual({
   src,
   alt,
   animationType = "none",
+  frameVariant = "featured",
 }: {
   src: string;
   alt: string;
   animationType?: "projectionVideo" | "stability" | "protein" | "none";
+  frameVariant?: "featured" | "support" | "horizontal" | "carousel";
 }) {
   const innerShell =
-    "relative h-full w-full min-h-0 min-w-0 overflow-hidden rounded-[24px]";
+    frameVariant === "horizontal"
+      ? "relative h-full w-full min-h-0 min-w-0 overflow-hidden rounded-[26px]"
+      : "relative h-full w-full min-h-0 min-w-0 overflow-hidden rounded-[24px]";
 
   const imageClassName = `z-0 block h-full w-full ${productImageClass}`;
 
@@ -332,8 +362,17 @@ function ProductCardVisual({
   const proteinMediaClass =
     "protein-visual-media relative z-0 h-full w-full min-h-0 min-w-0 origin-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover/proteinViz:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover/proteinViz:scale-100";
 
+  const frameClass =
+    frameVariant === "horizontal"
+      ? productImageFrameHorizontalClass
+      : frameVariant === "support"
+        ? productImageFrameSupportClass
+        : frameVariant === "carousel"
+          ? productImageFrameCarouselClass
+          : productImageFrameClass;
+
   return (
-    <div className={productImageFrameClass}>
+    <div className={frameClass}>
       <div className={innerClassName}>
         {isProtein ? (
           <div className={proteinMediaClass}>
@@ -452,43 +491,38 @@ function ProductCardVisual({
   );
 }
 
-const toolkitAmbientDust: { left: number; top: number; delay: number }[] = [
-  { left: 4, top: 12, delay: 0 },
-  { left: 88, top: 8, delay: 1.4 },
-  { left: 14, top: 78, delay: 0.6 },
-  { left: 72, top: 62, delay: 2.1 },
-  { left: 48, top: 4, delay: 0.9 },
-  { left: 32, top: 92, delay: 1.8 },
-  { left: 94, top: 44, delay: 0.3 },
-  { left: 8, top: 48, delay: 2.4 },
-  { left: 56, top: 22, delay: 1.1 },
-  { left: 22, top: 30, delay: 0.15 },
-  { left: 76, top: 88, delay: 1.7 },
-  { left: 40, top: 70, delay: 0.45 },
-];
-
 const glassProductCard =
   "relative overflow-hidden rounded-[32px] border border-[rgba(139,92,246,0.12)] bg-[rgba(255,255,255,0.78)] shadow-[0_10px_40px_rgba(124,58,237,0.08),0_28px_72px_rgba(91,33,182,0.04),0_2px_10px_rgba(255,255,255,0.8)_inset] backdrop-blur-[18px] backdrop-saturate-[120%] transition-all duration-[350ms] ease-out motion-reduce:translate-y-0 motion-reduce:hover:translate-y-0 hover:-translate-y-[6px] hover:border-[rgba(139,92,246,0.18)] hover:shadow-[0_14px_48px_rgba(124,58,237,0.1),0_36px_88px_rgba(91,33,182,0.06),0_2px_10px_rgba(255,255,255,0.88)_inset]";
 
+const glassHorizontalCard =
+  "relative overflow-hidden rounded-[32px] border border-[rgba(139,92,246,0.10)] bg-white/86 shadow-[0_24px_70px_rgba(91,33,182,0.08)] backdrop-blur-sm transition-all duration-[350ms] ease-out motion-reduce:translate-y-0 motion-reduce:hover:translate-y-0 hover:-translate-y-[6px] hover:border-[rgba(139,92,246,0.16)] hover:shadow-[0_28px_80px_rgba(91,33,182,0.10)]";
+
 const glassFeatured = glassProductCard;
 
-const glassSupport = `${glassProductCard} flex h-full min-h-0 flex-col`;
-
-function FeaturedToolkitCard({ card }: { card: ProductCard }) {
+function FeaturedToolkitCard({
+  card,
+  carouselSlide = false,
+}: {
+  card: ProductCard;
+  carouselSlide?: boolean;
+}) {
   const BadgeIcon = card.BadgeIcon;
   return (
-    <article className="group/feat relative">
+    <article
+      id={card.anchorId}
+      className={`group/feat relative scroll-mt-28 ${carouselSlide ? "h-full min-h-[620px] lg:min-h-0" : ""}`}
+    >
       <div
-        className="pointer-events-none absolute -inset-2 -z-10 rounded-[38px] bg-[radial-gradient(ellipse_at_50%_85%,rgba(148,163,184,0.09),rgba(124,58,237,0.035),transparent_62%)] blur-2xl"
+        className="pointer-events-none absolute inset-0 -z-10 rounded-[38px] bg-[radial-gradient(ellipse_at_50%_85%,rgba(255,247,250,0.45),rgba(255,236,240,0.08),transparent_62%)] blur-2xl"
         aria-hidden
       />
-      <div className={`${glassFeatured} relative z-0`}>
+      <div className={`${glassFeatured} relative z-0 ${carouselSlide ? "h-full" : ""}`}>
         <div
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.55)_0%,transparent_48%)] opacity-70"
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute -bottom-28 -right-20 h-[min(52vw,420px)] w-[min(52vw,420px)] rounded-full bg-[radial-gradient(circle,rgba(100,116,139,0.06),transparent_68%)] blur-3xl"
+          className="pointer-events-none absolute bottom-0 right-0 z-0 h-[min(40vw,320px)] w-[min(40vw,320px)] rounded-full bg-[radial-gradient(circle,rgba(100,116,139,0.06),transparent_68%)] blur-3xl"
           aria-hidden
         />
         <div
@@ -506,18 +540,33 @@ function FeaturedToolkitCard({ card }: { card: ProductCard }) {
           aria-hidden
         />
 
-        <div className="relative flex flex-col lg:min-h-[560px] lg:max-h-[640px] lg:flex-row lg:items-stretch">
+        <div
+          className={`relative flex flex-col lg:min-h-[560px] lg:max-h-[640px] lg:flex-row lg:items-stretch ${
+            carouselSlide ? "h-full min-h-[620px] lg:min-h-0" : ""
+          }`}
+        >
           <div className="relative w-full lg:w-[58%] lg:flex-shrink-0 lg:self-stretch">
             <div
-              className="pointer-events-none absolute inset-x-3 inset-y-3 rounded-[24px] bg-[radial-gradient(ellipse_at_50%_55%,rgba(148,163,184,0.07),rgba(124,58,237,0.03),transparent_62%)] opacity-80 blur-md lg:inset-5"
+              className="pointer-events-none absolute inset-x-3 inset-y-3 rounded-[24px] bg-[radial-gradient(ellipse_at_50%_55%,rgba(255,247,250,0.35),rgba(255,236,240,0.06),transparent_62%)] opacity-80 blur-md lg:inset-5"
               aria-hidden
             />
-            <div className="relative flex w-full justify-center p-3 sm:p-4 lg:min-h-0 lg:flex-1 lg:items-center lg:justify-center lg:self-stretch lg:p-6">
-              <ProductCardVisual src={card.image} alt={card.title} animationType="projectionVideo" />
+            <div className="relative flex w-full min-h-[260px] justify-center p-3 sm:p-4 lg:min-h-0 lg:flex-1 lg:items-center lg:justify-center lg:self-stretch lg:p-6">
+              <ProductCardVisual
+                src={card.image}
+                alt={card.title}
+                animationType="projectionVideo"
+                frameVariant={carouselSlide ? "carousel" : "featured"}
+              />
             </div>
           </div>
 
-          <div className="flex flex-1 flex-col justify-center border-t border-slate-200/70 px-6 pb-8 pt-10 sm:px-8 sm:pb-10 sm:pt-11 lg:w-[42%] lg:border-l lg:border-t-0 lg:px-10 lg:py-12">
+          <div
+            className={`flex flex-1 flex-col justify-center border-t border-slate-200/70 lg:w-[42%] lg:border-l lg:border-t-0 lg:px-10 lg:py-12 ${
+              carouselSlide
+                ? "px-6 pb-8 pt-6 sm:px-8 sm:pb-10 sm:pt-8"
+                : "px-6 pb-8 pt-10 sm:px-8 sm:pb-10 sm:pt-11"
+            }`}
+          >
             <div className="flex min-h-[36px] items-center justify-between gap-3">
               <span className="inline-flex h-9 max-w-[min(100%,280px)] items-center gap-2 rounded-full border border-[rgba(124,58,237,0.14)] bg-[rgba(124,58,237,0.06)] px-3.5 text-[11px] font-bold uppercase tracking-[0.26em] text-[#6D28D9] sm:text-xs">
                 <BadgeIcon className="size-4 shrink-0" strokeWidth={2} aria-hidden />
@@ -534,7 +583,7 @@ function FeaturedToolkitCard({ card }: { card: ProductCard }) {
             </p>
             <div className="mt-8 flex-1 lg:mt-10" aria-hidden />
             <a
-              href="#tools"
+              href={`#${card.anchorId}`}
               className="group inline-flex h-14 w-full shrink-0 items-center justify-center gap-2 rounded-2xl border border-[rgba(124,58,237,0.10)] bg-[rgba(124,58,237,0.08)] text-base font-bold tracking-[-0.01em] text-[#4C1D95] shadow-none transition-all duration-300 ease-out hover:bg-[rgba(124,58,237,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgba(124,58,237,0.28)]"
             >
               Launch Calculator
@@ -551,54 +600,242 @@ function FeaturedToolkitCard({ card }: { card: ProductCard }) {
   );
 }
 
-function SupportToolkitCard({ card, index }: { card: ProductCard; index: number }) {
+function HorizontalToolkitCard({
+  card,
+  index,
+  imagePosition,
+  carouselSlide = false,
+}: {
+  card: ProductCard;
+  index: number;
+  imagePosition: "left" | "right";
+  carouselSlide?: boolean;
+}) {
   const BadgeIcon = card.BadgeIcon;
   const animationType: "projectionVideo" | "stability" | "protein" | "none" =
     index === 1 ? "stability" : index === 2 ? "protein" : "none";
-  return (
-    <article className="relative flex h-full min-h-0 w-full justify-center">
-      <div
-        className="pointer-events-none absolute inset-x-1 top-10 bottom-8 -z-10 rounded-[36px] bg-[radial-gradient(ellipse_at_50%_100%,rgba(148,163,184,0.08),rgba(124,58,237,0.03),transparent_65%)] blur-2xl"
-        aria-hidden
-      />
-      <div className={`${glassSupport} relative z-0 w-full max-w-none`}>
-        <div
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgba(255,255,255,0.5)_0%,transparent_52%)] opacity-60"
+
+  const contentPanel = (
+    <div
+      className={`flex flex-1 flex-col justify-center p-6 sm:p-8 lg:p-10 ${
+        imagePosition === "right"
+          ? "order-2 border-t border-slate-200/70 lg:order-1 lg:border-t-0 lg:border-r"
+          : "order-2 border-t border-slate-200/70 lg:order-2 lg:border-l lg:border-t-0"
+      }`}
+    >
+      <div className="flex min-h-[36px] items-center justify-between gap-3">
+        <span className="inline-flex h-9 max-w-[min(100%,280px)] items-center gap-2 rounded-full border border-[rgba(124,58,237,0.14)] bg-[rgba(124,58,237,0.06)] px-3.5 text-[11px] font-bold uppercase tracking-[0.26em] text-[#6D28D9] sm:text-xs">
+          <BadgeIcon className="size-4 shrink-0" strokeWidth={2} aria-hidden />
+          <span className="truncate">{card.badgeLabel}</span>
+        </span>
+        <span className="shrink-0 text-xl font-bold tabular-nums text-[#94A3B8]">{card.number}</span>
+      </div>
+      <h3 className="mt-6 text-2xl font-extrabold uppercase leading-[1.1] tracking-[-0.02em] text-[#0B1026] sm:text-3xl lg:text-[1.65rem] lg:leading-[1.12]">
+        {card.title}
+      </h3>
+      <p className="mt-2.5 text-base font-medium leading-[1.4] text-[#5F6B82] sm:text-lg">{card.subtitle}</p>
+      <p className="mt-6 max-w-[48ch] text-[15.5px] font-medium leading-[1.7] text-[#4B5872] sm:text-[16px] lg:text-[17px] lg:leading-[1.72]">
+        {card.description}
+      </p>
+      <div className="mt-8 flex-1 lg:mt-10" aria-hidden />
+      <a
+        href={`#${card.anchorId}`}
+        className="group inline-flex h-14 w-full shrink-0 items-center justify-center gap-2 rounded-2xl border border-[rgba(124,58,237,0.10)] bg-[rgba(124,58,237,0.08)] text-base font-bold tracking-[-0.01em] text-[#4C1D95] shadow-none transition-all duration-300 ease-out hover:bg-[rgba(124,58,237,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgba(124,58,237,0.28)]"
+      >
+        Launch Calculator
+        <ArrowRight
+          className="size-5 text-[#4C1D95] transition-transform duration-300 ease-out group-hover:translate-x-[4px]"
+          strokeWidth={2}
           aria-hidden
         />
-        <div className="relative flex min-h-[480px] flex-1 flex-col p-6 sm:p-7 lg:min-h-[520px] lg:p-8">
-          <div className="flex min-h-[36px] items-center justify-between gap-3">
-            <span className="inline-flex h-9 max-w-[min(100%,260px)] items-center gap-2 rounded-full border border-[rgba(124,58,237,0.14)] bg-[rgba(124,58,237,0.06)] px-3.5 text-[11px] font-bold uppercase tracking-[0.26em] text-[#6D28D9] sm:text-xs">
-              <BadgeIcon className="size-4 shrink-0" strokeWidth={2} aria-hidden />
-              <span className="truncate">{card.badgeLabel}</span>
-            </span>
-            <span className="shrink-0 text-lg font-bold tabular-nums text-[#94A3B8] sm:text-xl">{card.number}</span>
-          </div>
-          <h3 className="mt-5 text-xl font-extrabold uppercase leading-[1.1] tracking-[-0.02em] text-[#0B1026] sm:text-[22px] sm:leading-[1.12]">
-            {card.title}
-          </h3>
-          <p className="mt-2 text-sm font-medium leading-[1.4] text-[#5F6B82] sm:text-base">{card.subtitle}</p>
-          <div className="mt-3.5 w-full shrink-0 sm:mt-4">
-            <ProductCardVisual src={card.image} alt={card.title} animationType={animationType} />
-          </div>
-          <p className="mt-6 max-w-[48ch] flex-1 text-[15.5px] font-medium leading-[1.7] text-[#4B5872] sm:text-[16px] lg:text-[17px] lg:leading-[1.72]">
-            {card.description}
-          </p>
-          <div className="mt-6 min-h-2 flex-1" aria-hidden />
-          <a
-            href="#tools"
-            className="group mt-auto inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-2xl border border-[rgba(124,58,237,0.10)] bg-[rgba(124,58,237,0.08)] text-sm font-bold tracking-[-0.01em] text-[#4C1D95] transition-all duration-300 ease-out hover:bg-[rgba(124,58,237,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgba(124,58,237,0.28)] sm:h-14 sm:text-base"
-          >
-            Launch Calculator
-            <ArrowRight
-              className="size-4 text-[#4C1D95] transition-transform duration-300 ease-out group-hover:translate-x-[4px] sm:size-5"
-              strokeWidth={2}
-              aria-hidden
-            />
-          </a>
+      </a>
+    </div>
+  );
+
+  const visualPanel = (
+    <div
+      className={`relative order-1 flex min-h-[260px] w-full shrink-0 items-center justify-center self-stretch p-3 sm:p-4 lg:min-h-[420px] lg:p-6 ${
+        imagePosition === "right" ? "lg:order-2" : "lg:order-1"
+      }`}
+    >
+      <ProductCardVisual
+        src={card.image}
+        alt={card.title}
+        animationType={animationType}
+        frameVariant="horizontal"
+      />
+    </div>
+  );
+
+  return (
+    <article
+      id={card.anchorId}
+      className={`relative w-full scroll-mt-28 ${carouselSlide ? "h-full min-h-[620px] lg:min-h-0" : ""}`}
+    >
+      <div className={`${glassHorizontalCard} relative z-0 ${carouselSlide ? "h-full" : ""}`}>
+        <div
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.55)_0%,transparent_48%)] opacity-70"
+          aria-hidden
+        />
+        <div
+          className={`relative lg:min-h-[560px] lg:max-h-[640px] lg:items-stretch ${
+            carouselSlide
+              ? "flex h-full min-h-[620px] flex-col lg:min-h-0 lg:grid"
+              : "grid grid-cols-1"
+          } ${
+            imagePosition === "right"
+              ? "lg:grid-cols-[minmax(0,0.48fr)_minmax(0,0.52fr)]"
+              : "lg:grid-cols-[minmax(0,0.52fr)_minmax(0,0.48fr)]"
+          }`}
+        >
+          {contentPanel}
+          {visualPanel}
         </div>
       </div>
     </article>
+  );
+}
+
+const SLIDE_COUNT = 3;
+
+const carouselArrowClass =
+  "grid size-12 shrink-0 place-items-center rounded-full border border-[#E9D5FF] bg-white/90 text-[#5B21B6] shadow-[0_4px_16px_rgba(15,23,42,0.06)] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgba(124,58,237,0.28)]";
+
+function ProductCardsCarousel({
+  featured,
+  supportA,
+  supportB,
+}: {
+  featured: ProductCard;
+  supportA: ProductCard;
+  supportB: ProductCard;
+}) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const updateActiveIndex = useCallback(() => {
+    const container = scrollRef.current;
+    if (!container || window.innerWidth >= 1024) return;
+
+    const center = container.scrollLeft + container.clientWidth / 2;
+    let closest = 0;
+    let minDistance = Number.POSITIVE_INFINITY;
+
+    slideRefs.current.forEach((slide, index) => {
+      if (!slide) return;
+      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+      const distance = Math.abs(center - slideCenter);
+      if (distance < minDistance) {
+        minDistance = distance;
+        closest = index;
+      }
+    });
+
+    setActiveIndex(closest);
+  }, []);
+
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return;
+
+    updateActiveIndex();
+    container.addEventListener("scroll", updateActiveIndex, { passive: true });
+    window.addEventListener("resize", updateActiveIndex);
+
+    return () => {
+      container.removeEventListener("scroll", updateActiveIndex);
+      window.removeEventListener("resize", updateActiveIndex);
+    };
+  }, [updateActiveIndex]);
+
+  const scrollToIndex = useCallback((index: number) => {
+    const normalized = ((index % SLIDE_COUNT) + SLIDE_COUNT) % SLIDE_COUNT;
+    slideRefs.current[normalized]?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+    setActiveIndex(normalized);
+  }, []);
+
+  const goToPrevious = () => scrollToIndex(activeIndex - 1);
+  const goToNext = () => scrollToIndex(activeIndex + 1);
+
+  const slides = [
+    {
+      key: featured.anchorId,
+      content: <FeaturedToolkitCard card={featured} carouselSlide />,
+    },
+    {
+      key: supportA.anchorId,
+      content: <HorizontalToolkitCard card={supportA} index={1} imagePosition="right" carouselSlide />,
+    },
+    {
+      key: supportB.anchorId,
+      content: <HorizontalToolkitCard card={supportB} index={2} imagePosition="left" carouselSlide />,
+    },
+  ];
+
+  return (
+    <div className="relative -mx-5 md:-mx-8 lg:mx-0">
+      <div
+        ref={scrollRef}
+        className="flex snap-x snap-mandatory scroll-smooth gap-4 overflow-x-auto overscroll-x-contain px-[7vw] pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-5 sm:px-[14vw] md:px-[18vw] lg:flex-col lg:gap-14 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+      >
+        {slides.map(({ key, content }, index) => (
+          <div
+            key={key}
+            ref={(node) => {
+              slideRefs.current[index] = node;
+            }}
+            className="w-[86vw] shrink-0 snap-center sm:w-[72vw] md:w-[64vw] lg:w-full lg:shrink"
+          >
+            <div className="h-full min-h-[620px] rounded-[32px] shadow-[0_28px_80px_rgba(91,33,182,0.12)] lg:min-h-0 lg:shadow-none">
+              {content}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-8 flex items-center justify-center gap-5 lg:hidden">
+        <button
+          type="button"
+          aria-label="Previous product card"
+          onClick={goToPrevious}
+          className={carouselArrowClass}
+        >
+          <ChevronLeft className="size-5" strokeWidth={2} aria-hidden />
+        </button>
+
+        <div className="flex items-center justify-center gap-2" role="tablist" aria-label="Product cards">
+          {slides.map(({ key }, index) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={activeIndex === index}
+              aria-label={`Go to product card ${index + 1}`}
+              onClick={() => scrollToIndex(index)}
+              className={`h-2 rounded-full transition-all duration-300 ${
+                activeIndex === index
+                  ? "w-7 bg-[#5B21B6]"
+                  : "w-2 bg-[rgba(139,92,246,0.22)]"
+              }`}
+            />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          aria-label="Next product card"
+          onClick={goToNext}
+          className={carouselArrowClass}
+        >
+          <ChevronRight className="size-5" strokeWidth={2} aria-hidden />
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -608,42 +845,24 @@ export default function ProductCardsSection() {
   return (
     <section
       id="tools"
-      className="bi-toolkit-section relative isolate scroll-mt-[88px] overflow-hidden bg-[#FFFFFF] px-5 pb-16 pt-8 md:px-8 md:pb-20 md:pt-10 lg:px-10 lg:pb-24 lg:pt-12"
+      className={`${dmSans.className} bi-toolkit-section relative isolate overflow-hidden scroll-mt-[88px] border-t border-[rgba(15,23,42,0.06)] bg-[#FFF8FB] px-5 pb-16 pt-16 md:px-8 lg:px-10 lg:pb-20 lg:pt-16`}
     >
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_120%_80%_at_50%_-10%,rgba(245,243,255,0.55),transparent_50%),radial-gradient(ellipse_90%_60%_at_100%_50%,rgba(237,233,254,0.22),transparent_55%)]" />
-        <div className="absolute -left-[10%] top-[-12%] h-[min(56vw,440px)] w-[min(88vw,720px)] rounded-full bg-[radial-gradient(ellipse_at_40%_35%,rgba(196,181,253,0.07),transparent_70%)] blur-3xl" />
-        <div className="absolute -right-[8%] bottom-[-8%] h-[min(48vw,380px)] w-[min(72vw,560px)] rounded-full bg-[radial-gradient(ellipse_at_60%_60%,rgba(100,116,139,0.06),transparent_68%)] blur-3xl" />
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(255,241,246,0.92),transparent_34%),radial-gradient(circle_at_82%_30%,rgba(255,248,251,0.88),transparent_38%),radial-gradient(circle_at_50%_78%,rgba(253,242,248,0.85),transparent_42%),linear-gradient(180deg,#FFFFFF_0%,#FFF8FB_38%,#FFF4F8_72%,#FFFFFF_100%)]" />
         <div
-          className="absolute inset-0 opacity-[0.35]"
+          className="absolute inset-0 opacity-70"
           style={{
             backgroundImage:
-              "radial-gradient(rgba(100, 116, 139, 0.055) 0.6px, transparent 0.7px)",
-            backgroundSize: "3px 3px",
+              "radial-gradient(ellipse 88% 62% at 50% 62%, rgba(255,241,246,0.55), transparent 68%), radial-gradient(ellipse 72% 48% at 22% 88%, rgba(255,244,248,0.42), transparent 62%), radial-gradient(ellipse 90% 45% at 50% 88%, rgba(255,192,203,0.10), transparent 68%)",
           }}
         />
-        {toolkitAmbientDust.map((d, i) => (
-          <div
-            key={i}
-            className="bi-toolkit-dust pointer-events-none absolute size-1 rounded-full bg-[rgba(148,163,184,0.35)]"
-            style={{
-              left: `${d.left}%`,
-              top: `${d.top}%`,
-              animationDelay: `${d.delay}s`,
-            }}
-            aria-hidden
-          />
-        ))}
+        <div className="absolute inset-x-0 top-0 z-[2] h-20 bg-gradient-to-b from-white to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 z-[2] h-20 bg-gradient-to-b from-transparent to-white" />
       </div>
 
-      <div className="relative z-[1] mx-auto w-full max-w-[1400px]">
-        <div className="flex flex-col gap-10 md:gap-12 lg:gap-14">
-          <FeaturedToolkitCard card={featured} />
-          <div className="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 md:gap-7 lg:gap-8">
-            <SupportToolkitCard card={supportA} index={1} />
-            <SupportToolkitCard card={supportB} index={2} />
-          </div>
-        </div>
+      <div className="relative z-10 mx-auto w-full max-w-[1400px]">
+        <div id="sample-report" className="scroll-mt-28" aria-hidden="true" />
+        <ProductCardsCarousel featured={featured} supportA={supportA} supportB={supportB} />
 
         <div
           className="relative mt-12 rounded-2xl border border-[rgba(139,92,246,0.12)] bg-[rgba(255,255,255,0.76)] py-8 shadow-[0_10px_40px_rgba(124,58,237,0.07),0_2px_10px_rgba(255,255,255,0.75)_inset] backdrop-blur-[18px] md:mt-14 md:py-9 lg:mt-16 lg:py-10"

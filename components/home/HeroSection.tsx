@@ -12,6 +12,7 @@ import {
   Target,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { DM_Sans, Instrument_Serif } from "next/font/google";
 
 const dmSans = DM_Sans({
@@ -40,7 +41,7 @@ const microTrust = [
 
 const metricCards = [
   { label: "Weight Range", value: "11.8–14.9 lbs" },
-  { label: "Clinical Source", value: "STEP & SURMOUNT" },
+  { label: "Clinical Source", value: "Published Clinical Outcomes" },
   { label: "Projection Accuracy", value: "92%" },
   { label: "Estimated Response", value: "-12.4 lbs", sub: "At 48 weeks" },
   { label: "Confidence Score", value: "92%" },
@@ -48,48 +49,50 @@ const metricCards = [
 
 function HeroAtmosphere() {
   return (
-    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
-      <div className="absolute inset-0 bg-[linear-gradient(135deg,#FFFFFF_0%,#FFFFFF_42%,#F7F3FF_58%,#EEE7FF_74%,#DCCFFF_100%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_96%_42%,rgba(167,139,250,0.28),rgba(196,181,253,0.14),rgba(224,231,255,0.12),transparent_58%)]" />
-      <div className="absolute -right-[22%] top-[4%] h-[min(92vh,820px)] w-[min(98vw,920px)] rounded-[50%] bg-[radial-gradient(ellipse_at_48%_42%,rgba(124,58,237,0.18),rgba(192,181,253,0.22),rgba(238,242,255,0.14),transparent_64%)] blur-[96px]" />
+    <>
+      <div className="absolute inset-0 bg-[linear-gradient(135deg,#FFFFFF_0%,#FFFFFF_62%,#FBFAFF_78%,#F6F3FF_90%,#EFE9FF_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_52%_48%_at_100%_8%,rgba(167,139,250,0.16),rgba(196,181,253,0.07),transparent_62%)]" />
       <div
-        className="hero-atmosphere-depth-fog absolute inset-0 bg-[radial-gradient(ellipse_72%_58%_at_82%_48%,rgba(139,92,246,0.07),transparent_52%)] mix-blend-soft-light opacity-75"
+        className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(90deg,transparent_0%,transparent_36%,black_56%,black_100%)]"
         aria-hidden
-      />
-      <div className="absolute inset-x-0 bottom-0 h-[46%] bg-[radial-gradient(ellipse_100%_76%_at_56%_100%,rgba(237,233,254,0.5),transparent_62%)] blur-2xl opacity-90" />
+      >
+        <div className="absolute -right-[28%] top-0 h-[min(72vh,640px)] w-[min(72vw,680px)] rounded-[50%] bg-[radial-gradient(ellipse_at_52%_40%,rgba(124,58,237,0.12),rgba(192,181,253,0.1),transparent_68%)] opacity-80 blur-[72px]" />
+        <div className="absolute right-[-8%] top-[8%] h-[70%] w-[58%] rounded-full bg-purple-300/25 blur-[120px]" />
+        <div className="absolute right-[6%] top-[18%] h-[46%] w-[42%] rounded-full bg-violet-200/35 blur-[90px]" />
+        <div className="absolute right-[-10%] top-[24%] h-[52%] w-[48%] rounded-full bg-[radial-gradient(ellipse_at_42%_44%,rgba(167,139,250,0.2),rgba(196,181,253,0.1),transparent_72%)] blur-[100px] opacity-75" />
+        <div className="hi-animate-blob absolute right-[4%] top-[30%] h-[min(38vw,360px)] w-[min(38vw,360px)] rounded-full bg-[radial-gradient(circle,rgba(221,214,254,0.16),rgba(167,139,250,0.08),transparent_72%)] blur-[80px] opacity-70 [animation-delay:-8s]" />
+      </div>
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-multiply [mask-image:linear-gradient(90deg,transparent_0%,transparent_38%,black_52%,black_100%)]"
+        className="pointer-events-none absolute inset-0 opacity-[0.1] mix-blend-multiply [mask-image:linear-gradient(90deg,black_0%,black_34%,transparent_48%,transparent_100%)]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(139,92,246,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.06) 1px, transparent 1px)",
+            "linear-gradient(rgba(139,92,246,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.04) 1px, transparent 1px)",
           backgroundSize: "44px 44px",
         }}
         aria-hidden
       />
-      <div className="hi-animate-blob absolute -left-[14%] top-[16%] h-[min(48vw,460px)] w-[min(48vw,460px)] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.95),transparent_68%)] blur-[88px]" />
-      <div className="hi-animate-blob absolute -right-[10%] bottom-[2%] h-[min(52vw,500px)] w-[min(52vw,500px)] rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.2),rgba(199,210,254,0.14),transparent_72%)] blur-[100px] [animation-delay:-12s]" />
-      <div className="absolute inset-x-0 top-[24%] h-[42vh] bg-[radial-gradient(ellipse_96%_72%_at_62%_48%,rgba(124,58,237,0.045),transparent_80%)] blur-3xl" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_85%_70%_at_72%_42%,rgba(221,214,254,0.18),rgba(245,243,255,0.08),transparent_55%)] opacity-[0.35] blur-[100px]" aria-hidden />
-      <div className="absolute inset-y-0 left-0 z-[1] w-[min(62%,860px)] bg-[linear-gradient(90deg,#FFFFFF_0%,#FFFFFF_48%,rgba(255,255,255,0.72)_56%,rgba(255,255,255,0)_100%)]" aria-hidden />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_42%,rgba(15,23,42,0.018)_100%)]" />
-    </div>
+      <div className="hi-animate-blob absolute -left-[18%] top-[10%] h-[min(36vw,340px)] w-[min(36vw,340px)] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.55),transparent_72%)] opacity-60 blur-[56px]" />
+      <div className="hi-animate-blob absolute -right-[14%] top-[38%] h-[min(28vw,260px)] w-[min(28vw,260px)] rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.12),rgba(199,210,254,0.06),transparent_74%)] opacity-45 blur-[64px] [animation-delay:-12s]" />
+      <div className="absolute inset-y-0 left-0 z-[1] w-[min(64%,880px)] bg-[linear-gradient(90deg,#FFFFFF_0%,#FFFFFF_54%,rgba(255,255,255,0.88)_62%,rgba(255,255,255,0)_100%)]" aria-hidden />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_48%,rgba(15,23,42,0.032)_100%)]" />
+    </>
   );
 }
 
 function HeroAmbientMotes() {
   return (
-    <div className="pointer-events-none absolute inset-0 z-[1] overflow-hidden" aria-hidden>
+    <>
       {[...Array(12)].map((_, i) => (
         <motion.span
           key={i}
-          className="absolute rounded-full bg-white/55 shadow-[0_0_16px_rgba(167,139,250,0.28)]"
+          className="absolute rounded-full bg-white/40 shadow-[0_0_10px_rgba(167,139,250,0.16)]"
           style={{
             width: `${2 + (i % 3)}px`,
             height: `${2 + (i % 3)}px`,
             left: `${(i * 13 + 9) % 100}%`,
             top: `${(i * 19 + 7) % 92}%`,
           }}
-          animate={{ y: [0, -7, 0], opacity: [0.18, 0.45, 0.18] }}
+          animate={{ y: [0, -6, 0], opacity: [0.1, 0.22, 0.1] }}
           transition={{
             duration: 9 + (i % 4),
             repeat: Infinity,
@@ -101,14 +104,14 @@ function HeroAmbientMotes() {
       {[...Array(5)].map((_, i) => (
         <motion.span
           key={`r-${i}`}
-          className="absolute rounded-full bg-white/50 shadow-[0_0_12px_rgba(221,214,254,0.45)] blur-[2px]"
+          className="absolute rounded-full bg-white/35 shadow-[0_0_8px_rgba(221,214,254,0.22)] blur-[1px]"
           style={{
             width: `${3 + (i % 2)}px`,
             height: `${3 + (i % 2)}px`,
             left: `${58 + ((i * 19) % 40)}%`,
             top: `${12 + ((i * 23) % 75)}%`,
           }}
-          animate={{ y: [0, -6, 0], opacity: [0.12, 0.26, 0.12] }}
+          animate={{ y: [0, -5, 0], opacity: [0.1, 0.22, 0.1] }}
           transition={{
             duration: 10 + i,
             repeat: Infinity,
@@ -120,14 +123,14 @@ function HeroAmbientMotes() {
       {[...Array(8)].map((_, i) => (
         <motion.span
           key={`b-${i}`}
-          className="absolute rounded-full bg-violet-100/45 shadow-[0_0_22px_rgba(167,139,250,0.35),0_0_10px_rgba(199,210,254,0.25)] blur-[1.5px]"
+          className="absolute rounded-full bg-violet-100/30 shadow-[0_0_12px_rgba(167,139,250,0.18)] blur-[1px]"
           style={{
             width: `${6 + (i % 3) * 4}px`,
             height: `${6 + (i % 3) * 4}px`,
             left: `${(i * 17 + 28) % 100}%`,
             top: `${(i * 23 + 10) % 88}%`,
           }}
-          animate={{ y: [0, -10, 0], opacity: [0.1, 0.28, 0.1], scale: [1, 1.06, 1] }}
+          animate={{ y: [0, -8, 0], opacity: [0.06, 0.14, 0.06], scale: [1, 1.04, 1] }}
           transition={{
             duration: 11 + (i % 3) * 2,
             repeat: Infinity,
@@ -136,14 +139,14 @@ function HeroAmbientMotes() {
           }}
         />
       ))}
-    </div>
+    </>
   );
 }
 
 function HeroProjectionSweeps() {
   return (
     <svg
-      className="hi-hero-projection-sweep pointer-events-none absolute -left-[12%] bottom-[3.25rem] z-[6] h-[min(28%,140px)] w-[124%] max-w-none overflow-visible opacity-[0.48] sm:bottom-[3.5rem] lg:bottom-[4.25rem]"
+      className="hi-hero-projection-sweep pointer-events-none absolute -left-[12%] bottom-[3.25rem] z-[6] h-[min(28%,140px)] w-[124%] max-w-none overflow-hidden opacity-[0.38] sm:bottom-[3.5rem] lg:bottom-[4.25rem]"
       viewBox="0 0 900 160"
       fill="none"
       aria-hidden
@@ -189,7 +192,7 @@ function HeroProjectionSweeps() {
 function HeroUltraSoftStreaks() {
   return (
     <svg
-      className="hi-hero-light-streak pointer-events-none absolute -left-[20%] bottom-[2rem] z-[5] h-[min(32%,168px)] w-[132%] max-w-none overflow-visible sm:bottom-[2.25rem] lg:bottom-[3.25rem]"
+      className="hi-hero-light-streak pointer-events-none absolute -left-[20%] bottom-[2rem] z-[5] h-[min(32%,168px)] w-[132%] max-w-none overflow-hidden opacity-85 sm:bottom-[2.25rem] lg:bottom-[3.25rem]"
       viewBox="0 0 900 200"
       fill="none"
       aria-hidden
@@ -238,63 +241,71 @@ function HeroMetricCard({ card }: { card: (typeof metricCards)[number] }) {
 
 function HeroGlassInsightModule() {
   return (
-    <div className="relative min-h-[320px] w-full flex-1 overflow-visible sm:min-h-[360px] lg:min-h-0">
-      <div className="pointer-events-none absolute -inset-[10%] z-0 overflow-visible" aria-hidden>
-        <div className="absolute -right-[14%] top-[2%] h-[78%] w-[min(118%,620px)] rounded-[48%] bg-[radial-gradient(ellipse_at_48%_44%,rgba(245,243,255,0.52),rgba(221,214,254,0.24),rgba(196,181,253,0.16),transparent_68%)] opacity-[0.3] blur-[min(32vw,128px)]" />
-        <div className="absolute right-[0%] top-[18%] h-[64%] w-[min(95%,520px)] rounded-[50%] bg-[radial-gradient(circle_at_42%_40%,rgba(255,255,255,0.38),rgba(196,181,253,0.2),rgba(167,139,250,0.1),transparent_66%)] opacity-[0.28] blur-[110px]" />
-        <div className="absolute right-[8%] bottom-[-8%] h-[52%] w-[min(100%,580px)] rounded-[50%] bg-[radial-gradient(ellipse_at_55%_35%,rgba(196,181,253,0.18),rgba(237,233,254,0.1),transparent_72%)] opacity-[0.22] blur-[115px]" />
-        <div className="hi-animate-blob absolute right-[-4%] top-[32%] h-[min(45vw,340px)] w-[min(45vw,340px)] rounded-full bg-[radial-gradient(circle,rgba(221,214,254,0.2),transparent_68%)] blur-[100px] opacity-90" />
-      </div>
+    <div className="relative w-full min-h-[360px] flex-1 overflow-hidden lg:min-h-[520px]">
       <div
-        className="pointer-events-none absolute -right-[8%] top-[12%] z-0 hidden h-[min(80%,420px)] w-[min(92%,540px)] rounded-[3rem] bg-[radial-gradient(ellipse_at_50%_42%,rgba(196,181,253,0.28),rgba(167,139,250,0.18),rgba(233,213,255,0.1),transparent_68%)] opacity-95 blur-[80px] lg:block"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden [mask-image:linear-gradient(180deg,black_0%,black_72%,transparent_92%)]"
         aria-hidden
-      />
-      <div className="relative z-[2] overflow-hidden rounded-[28px] shadow-[0_56px_120px_rgba(124,58,237,0.11),0_0_0_1px_rgba(255,255,255,0.5),0_0_88px_rgba(196,181,253,0.22),inset_0_1px_0_rgba(255,255,255,0.65)] ring-1 ring-violet-100/50">
+      >
+        <div className="absolute right-[-12%] top-[2%] h-[62%] w-[min(110%,520px)] rounded-[48%] bg-[radial-gradient(ellipse_at_50%_42%,rgba(245,243,255,0.38),rgba(221,214,254,0.14),rgba(196,181,253,0.08),transparent_70%)] opacity-[0.22] blur-[96px]" />
+        <div className="absolute right-[-8%] top-[8%] h-[56%] w-[58%] rounded-full bg-purple-300/16 blur-[120px]" />
+        <div className="absolute right-[6%] top-[18%] h-[38%] w-[42%] rounded-full bg-violet-200/28 blur-[90px]" />
+        <div className="absolute right-[-4%] top-[22%] h-[44%] w-[min(82%,440px)] rounded-[50%] bg-[radial-gradient(circle_at_42%_40%,rgba(196,181,253,0.14),rgba(167,139,250,0.08),transparent_68%)] opacity-[0.16] blur-[72px]" />
+        <div className="hi-animate-blob absolute right-0 top-[24%] h-[min(34vw,260px)] w-[min(34vw,260px)] rounded-full bg-[radial-gradient(circle,rgba(221,214,254,0.16),transparent_68%)] blur-[72px] opacity-55" />
+      </div>
+      <div className="relative z-[2] overflow-hidden rounded-[28px] shadow-[0_0_0_1px_rgba(255,255,255,0.55),inset_0_1px_0_rgba(255,255,255,0.7)] ring-1 ring-violet-100/45">
         <div
-          className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_92%_78%_at_68%_12%,rgba(196,181,253,0.14),transparent_55%),radial-gradient(ellipse_48%_40%_at_18%_88%,rgba(167,139,250,0.08),transparent_50%),linear-gradient(180deg,rgba(255,255,255,0.2)_0%,transparent_40%)]"
+          className="relative min-h-[360px] w-full overflow-hidden bg-[linear-gradient(165deg,#FFFFFF_0%,#FCFBFF_48%,#F7F4FF_100%)] lg:min-h-[520px]"
+          aria-label="Hero visualization area"
+        >
+          <div className="absolute -inset-px z-10 overflow-hidden rounded-[28px] bg-[#DCCBFF]">
+  <Image
+    src="/images/hero-cells.png"
+    alt="GLP-1 cellular visualization"
+    fill
+    className="object-cover object-center scale-[1.08]"
+    sizes="(max-width: 1024px) 100vw, 54vw"
+    priority
+  />
+</div>
+          <div
+            className="pointer-events-none absolute inset-0 z-[12] bg-[radial-gradient(ellipse_88%_72%_at_100%_0%,rgba(196,181,253,0.12),transparent_52%),linear-gradient(180deg,rgba(255,255,255,0.14)_0%,transparent_36%)]"
           aria-hidden
         />
-        <img
-          src="/images/hero-cells.png"
-          alt="GLP-1 biotech cells"
-          className="relative z-0 h-[min(58vh,420px)] w-full object-cover object-[55%_45%] brightness-[1.04] contrast-[1.04] saturate-[1.06] sm:h-[min(52vh,460px)] lg:h-[min(100%,520px)] lg:min-h-[380px]"
-        />
         <div
-          className="pointer-events-none absolute inset-0 z-[2] bg-[linear-gradient(90deg,rgba(255,255,255,0.35)_0%,transparent_22%,transparent_78%,rgba(238,232,255,0.35)_100%)]"
+            className="pointer-events-none absolute inset-0 z-[12] bg-[linear-gradient(90deg,rgba(255,255,255,0.18)_0%,transparent_20%,transparent_82%,rgba(238,232,255,0.12)_100%)]"
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute inset-0 z-[2] bg-[linear-gradient(180deg,transparent_0%,rgba(255,255,255,0.04)_38%,rgba(245,243,255,0.65)_85%,rgba(244,242,255,0.82)_100%)]"
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute inset-0 z-[3] opacity-[0.18] mix-blend-soft-light [mask-image:linear-gradient(180deg,black_45%,black_100%)]"
+            className="pointer-events-none absolute inset-0 z-[12] opacity-[0.1] mix-blend-soft-light [mask-image:linear-gradient(180deg,black_45%,black_100%)]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(139,92,246,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.06) 1px, transparent 1px)",
+              "linear-gradient(rgba(139,92,246,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.04) 1px, transparent 1px)",
             backgroundSize: "40px 40px",
           }}
           aria-hidden
         />
-      </div>
 
-      <HeroUltraSoftStreaks />
-      <HeroProjectionSweeps />
+          <HeroUltraSoftStreaks />
+          <HeroProjectionSweeps />
 
-      <div
-        className="absolute bottom-6 left-0 right-0 z-10 px-4 sm:bottom-7 sm:px-6 lg:px-6"
-        aria-label="Projection metrics"
-      >
-        <div className="flex gap-3.5 overflow-x-auto overscroll-x-contain pb-1 [-ms-overflow-style:none] [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden">
-          {metricCards.map((card) => (
-            <HeroMetricCard key={card.label} card={card} />
-          ))}
-        </div>
-        <div className="pointer-events-none hidden overflow-hidden lg:block">
-          <div className="flex w-max animate-[metricMarquee_80s_linear_infinite] gap-4 motion-reduce:animate-none">
-            {[...metricCards, ...metricCards].map((card, index) => (
-              <HeroMetricCard key={`${card.label}-${index}`} card={card} />
-            ))}
+          <div
+            className="absolute bottom-6 left-4 right-4 z-20"
+            aria-label="Projection metrics"
+          >
+            <div className="overflow-hidden lg:hidden">
+              <div className="flex w-max animate-[metricMarquee_90s_linear_infinite] gap-3.5 motion-reduce:animate-none">
+                {[...metricCards, ...metricCards].map((card, index) => (
+                  <HeroMetricCard key={`${card.label}-mobile-${index}`} card={card} />
+                ))}
+              </div>
+            </div>
+            <div className="pointer-events-none hidden overflow-hidden lg:block">
+              <div className="flex w-max animate-[metricMarquee_80s_linear_infinite] gap-4 motion-reduce:animate-none">
+                {[...metricCards, ...metricCards].map((card, index) => (
+                  <HeroMetricCard key={`${card.label}-${index}`} card={card} />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -305,13 +316,19 @@ function HeroGlassInsightModule() {
 export default function HeroSection() {
   return (
     <section
-      className={`${dmSans.className} relative min-h-0 overflow-x-hidden overflow-y-visible lg:overflow-hidden bg-transparent`}
+      className={`${dmSans.className} hero-section relative isolate min-h-0 overflow-hidden bg-white`}
     >
-      <HeroAtmosphere />
-      <HeroAmbientMotes />
+      <div
+        className="hero-section-atmosphere pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        aria-hidden
+      >
+        <HeroAtmosphere />
+        <HeroAmbientMotes />
+        <div className="absolute inset-x-0 bottom-0 z-[2] h-20 bg-gradient-to-b from-transparent to-white" />
+      </div>
       <HeroNavbar />
 
-      <div className="relative z-[5] mx-auto mb-10 w-[calc(100%-24px)] max-w-[1480px] pt-[calc(72px+0.375rem)] sm:mb-12 md:mb-14 md:w-[calc(100%-48px)] md:pt-[calc(72px+0.875rem)] lg:mb-20 lg:pt-[calc(72px+1.5rem)] xl:pt-[calc(72px+2rem)]">
+      <div className="relative z-10 mx-auto mb-10 w-[calc(100%-24px)] max-w-[1480px] pt-[calc(72px+0.375rem)] sm:mb-12 md:mb-14 md:w-[calc(100%-48px)] md:pt-[calc(72px+0.875rem)] lg:mb-12 lg:pt-[calc(72px+1.5rem)] xl:pt-[calc(72px+2rem)]">
         <div className="overflow-x-visible overflow-y-visible">
           <div className="px-6 py-6 lg:px-10 lg:py-8 xl:px-12">
             <div className="grid grid-cols-1 items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,0.46fr)_minmax(0,0.54fr)] lg:items-stretch lg:gap-x-12 lg:gap-y-10 xl:gap-x-16">
@@ -348,13 +365,20 @@ export default function HeroSection() {
                   ))}
                 </div>
 
-                <a
-                  href="#tools"
-                  className="mb-7 flex h-14 w-full max-w-[650px] items-center justify-center gap-2 rounded-2xl bg-[#5B21B6] text-[15px] font-bold tracking-[-0.01em] text-white shadow-[0_20px_48px_rgba(91,33,182,0.32)] transition hover:-translate-y-0.5 hover:bg-[#6d28d9] hover:shadow-[0_24px_56px_rgba(91,33,182,0.38)] lg:h-16 lg:text-base"
-                >
-                  START FREE ASSESSMENT
-                  <ArrowRight className="size-4 shrink-0" aria-hidden />
-                </a>
+                <div className="mb-7 flex w-full max-w-[650px] flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-3.5">
+                  <a
+                    href="#glp1-weight-projection"
+                    className="flex h-14 w-full items-center justify-center rounded-2xl bg-[#5B21B6] px-8 text-[15px] font-bold tracking-[-0.01em] text-white shadow-[0_20px_48px_rgba(91,33,182,0.32)] transition hover:-translate-y-0.5 hover:bg-[#6d28d9] hover:shadow-[0_24px_56px_rgba(91,33,182,0.38)] sm:min-h-14 sm:flex-1 lg:h-16 lg:text-base"
+                  >
+                    START FREE PROJECTION
+                  </a>
+                  <a
+                    href="#sample-report"
+                    className="flex h-14 w-full items-center justify-center rounded-2xl border border-[#D9C6FF] bg-white/80 px-8 text-[15px] font-bold tracking-[-0.01em] text-[#5B21B6] shadow-[0_10px_30px_rgba(124,58,237,0.08)] backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_16px_40px_rgba(124,58,237,0.12)] sm:min-h-14 sm:flex-1 lg:h-16 lg:text-base"
+                  >
+                    VIEW SAMPLE REPORT
+                  </a>
+                </div>
 
                 <ul className="mt-auto flex max-w-[650px] flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2">
                   {microTrust.map(({ label, Icon }, i) => (
@@ -376,30 +400,18 @@ export default function HeroSection() {
 
               <div className="relative flex min-h-0 min-w-0 justify-center lg:flex lg:h-full lg:justify-end lg:self-stretch">
                 <div
-                  className="pointer-events-none absolute inset-0 -right-4 -top-6 bottom-0 z-0 overflow-visible lg:-right-12 lg:-top-12 lg:-bottom-4"
+                  className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[min(100%,560px)] overflow-hidden [mask-image:linear-gradient(180deg,black_0%,black_70%,transparent_92%)] lg:-right-12 lg:-top-8"
                   aria-hidden
                 >
-                  <div className="absolute right-[-38%] top-[-2%] h-[118%] w-[min(142%,820px)] rounded-[50%] bg-[radial-gradient(ellipse_at_46%_46%,rgba(245,243,255,0.48),rgba(221,214,254,0.2),rgba(196,181,253,0.12),transparent_66%)] opacity-[0.26] blur-[132px]" />
-                  <div className="absolute right-[2%] top-[40%] h-[58%] w-[min(96%,540px)] rounded-[50%] bg-[radial-gradient(circle_at_48%_48%,rgba(255,255,255,0.32),rgba(233,213,255,0.14),transparent_72%)] opacity-[0.2] blur-[118px]" />
-                  <div className="hero-atmosphere-haze-breath absolute right-[-8%] top-[22%] h-[min(70%,480px)] w-[min(88%,600px)] rounded-[45%] bg-[radial-gradient(ellipse_at_55%_45%,rgba(196,181,253,0.14),transparent_70%)] opacity-[0.22] blur-[140px]" />
+                  <div className="absolute right-[-38%] top-0 h-[86%] w-[min(118%,660px)] rounded-[50%] bg-[radial-gradient(ellipse_at_46%_42%,rgba(245,243,255,0.28),rgba(221,214,254,0.12),transparent_68%)] opacity-[0.2] blur-[80px]" />
+                  <div className="absolute right-[-8%] top-[8%] h-[68%] w-[56%] rounded-full bg-purple-300/20 blur-[110px]" />
+                  <div className="absolute right-[4%] top-[20%] h-[44%] w-[40%] rounded-full bg-violet-200/30 blur-[84px]" />
+                  <div className="absolute right-[-2%] top-[24%] h-[34%] w-[min(70%,400px)] rounded-[50%] bg-[radial-gradient(circle_at_48%_48%,rgba(233,213,255,0.1),transparent_72%)] opacity-[0.12] blur-[68px]" />
                 </div>
-                <div
-                  className="pointer-events-none absolute -right-[8%] top-[6%] z-[1] hidden h-[min(72%,420px)] w-[min(90%,480px)] rounded-[2.5rem] bg-[radial-gradient(ellipse_at_50%_45%,rgba(167,139,250,0.2),rgba(196,181,253,0.12),transparent_68%)] opacity-85 blur-[68px] lg:block"
-                  aria-hidden
-                />
-                <div
-                  className="hi-animate-blob pointer-events-none absolute right-[4%] top-[18%] z-[1] hidden h-[200px] w-[200px] rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.18),transparent_72%)] blur-3xl opacity-60 lg:block"
-                  aria-hidden
-                />
                 <div className="relative z-[2] flex w-full max-w-[640px] flex-col items-start lg:h-full lg:max-w-none">
                   <HeroGlassInsightModule />
 
-                  <p className="mt-4 flex shrink-0 items-center gap-2">
-                    <FileText className="size-4 shrink-0 text-[#7C3AED]" strokeWidth={1.85} aria-hidden />
-                    <span className="text-[12px] font-medium text-[#64748B] sm:text-[13px]">
-                      Built on STEP &amp; SURMOUNT clinical trial data
-                    </span>
-                  </p>
+                  
                 </div>
               </div>
             </div>
@@ -407,10 +419,6 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div
-        className="pointer-events-none absolute bottom-0 left-0 right-0 z-[4] h-32 bg-gradient-to-b from-transparent via-[#FFFFFF]/25 to-[#F7F3FF] sm:h-36"
-        aria-hidden
-      />
     </section>
   );
 }
