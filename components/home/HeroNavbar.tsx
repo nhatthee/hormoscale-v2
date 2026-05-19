@@ -1,9 +1,17 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, X } from "lucide-react";
 import { DM_Sans, Instrument_Serif } from "next/font/google";
 import { createPortal } from "react-dom";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { primaryCtaClasses } from "@/lib/cta-styles";
+import { cn } from "@/lib/utils";
+
+const POPUP_TRANSITION = {
+  duration: 0.65,
+  ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
+};
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -19,9 +27,9 @@ const logoSerif = Instrument_Serif({
 });
 
 const EXPLORE_TOOL_LINKS = [
-  { label: "GLP-1 Weight Projection", href: "#tools" },
-  { label: "Plateau Risk Analysis", href: "#tools" },
-  { label: "Protein & Macro Planner", href: "#tools" },
+  { label: "GLP-1 Weight Projection", href: "#glp1-weight-projection" },
+  { label: "Plateau Risk Analysis", href: "#plateau-risk-analysis" },
+  { label: "Protein & Macro Planner", href: "#protein-macro-planner" },
 ] as const;
 
 function LogoWordmark() {
@@ -44,14 +52,38 @@ export default function HeroNavbar() {
   const [scrollY, setScrollY] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [isMobile, setIsMobile] = useState(true);
 
   const rafId = useRef<number | null>(null);
+
+  const popupVariants = useMemo(
+    () => ({
+      hidden: isMobile
+        ? { opacity: 0, y: -28, x: 0 }
+        : { opacity: 0, x: 36, y: 0 },
+      visible: { opacity: 1, x: 0, y: 0 },
+      exit: isMobile
+        ? { opacity: 0, y: -20, x: 0 }
+        : { opacity: 0, x: 28, y: 0 },
+    }),
+    [isMobile],
+  );
 
   const isOnHero = scrollY <= 20;
   const useSolidBar = navbarVisible && scrollY > 20;
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const sync = () => setIsMobile(mq.matches);
+
+    sync();
+    mq.addEventListener("change", sync);
+
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
   useEffect(() => {
@@ -136,8 +168,9 @@ export default function HeroNavbar() {
       <div className="relative mx-auto flex h-[72px] w-[calc(100%-24px)] max-w-[1480px] items-center px-6 md:w-[calc(100%-48px)] lg:px-10 xl:px-12">
         {/* LOGO */}
         <a
-          href="#"
+          href="#top"
           className="relative z-[101] flex shrink-0 items-center text-[#0B0B14]"
+          onClick={() => setMenuOpen(false)}
         >
           <LogoWordmark />
         </a>
@@ -167,8 +200,9 @@ export default function HeroNavbar() {
         {/* RIGHT SIDE */}
         <div className="relative z-[101] ml-auto flex items-center gap-2 sm:gap-3">
           <a
-            href="#tools"
-            className={`${dmSans.className} relative hidden items-center justify-center rounded-xl bg-[#5B21B6] px-5 py-2.5 text-[13px] font-bold text-white transition-all duration-200 hover:bg-[#6d28d9] lg:inline-flex`}
+            href="#glp1-weight-projection"
+            className={cn(dmSans.className, primaryCtaClasses, "relative hidden lg:inline-flex")}
+            onClick={() => setMenuOpen(false)}
           >
             START FREE PROJECTION
           </a>
@@ -191,41 +225,45 @@ export default function HeroNavbar() {
   );
 
   const mobileMenu = (
-    <>
-      {/* BACKDROP */}
-      <div
-        className={`fixed inset-0 z-[99998] transition-[visibility,opacity] duration-300 ease-out ${
-          menuOpen
-            ? "visible bg-black/45 opacity-100"
-            : "invisible pointer-events-none opacity-0"
-        }`}
-        aria-hidden={!menuOpen}
-      >
-        <button
-          type="button"
-          className="absolute inset-0"
-          aria-label="Close menu"
-          tabIndex={menuOpen ? 0 : -1}
-          onClick={() => setMenuOpen(false)}
-        />
-      </div>
+    <AnimatePresence>
+      {menuOpen ? (
+        <>
+          {/* BACKDROP */}
+          <motion.div
+            key="menu-backdrop"
+            className="fixed inset-0 z-[99998] bg-black/45"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={POPUP_TRANSITION}
+            aria-hidden={false}
+          >
+            <button
+              type="button"
+              className="absolute inset-0"
+              aria-label="Close menu"
+              onClick={() => setMenuOpen(false)}
+            />
+          </motion.div>
 
-      {/* MOBILE MENU */}
-      <div
-        id="site-menu-panel"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Site menu"
-        className={`fixed bottom-4 right-0 top-4 z-[100000] flex w-[min(420px,calc(100vw-24px))] flex-col overflow-hidden rounded-l-[28px] border border-[#EEE7FF] bg-[#FFFFFF] shadow-[0_24px_60px_rgba(15,23,42,0.08)] transition-[transform,opacity,visibility] duration-300 ease-out ${
-          menuOpen
-            ? "visible pointer-events-auto translate-x-0 opacity-100"
-            : "invisible pointer-events-none translate-x-full opacity-0"
-        }`}
-      >
+          {/* MENU PANEL */}
+          <motion.div
+            key="site-menu-panel"
+            id="site-menu-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            className="fixed bottom-4 right-0 top-4 z-[100000] flex w-[min(420px,calc(100vw-24px))] flex-col overflow-hidden rounded-l-[28px] border border-[#EEE7FF] bg-[#FFFFFF] shadow-[0_24px_60px_rgba(15,23,42,0.08)]"
+            variants={popupVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            transition={POPUP_TRANSITION}
+          >
         {/* HEADER */}
         <div className="flex shrink-0 items-center justify-between border-b border-[#ECECEC] px-7 py-6">
           <a
-            href="#"
+            href="#top"
             className="flex shrink-0 items-center text-[#0B0B14]"
             onClick={() => setMenuOpen(false)}
           >
@@ -275,10 +313,16 @@ export default function HeroNavbar() {
             </p>
 
             <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-              {["Home", "About", "Resources"].map((item) => (
+              {(
+                [
+                  ["Home", "#top"],
+                  ["About", "#"],
+                  ["Resources", "#"],
+                ] as const
+              ).map(([item, href]) => (
                 <a
                   key={item}
-                  href="#"
+                  href={href}
                   className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-2xl border border-[#ECECEC] bg-[#FFFFFF] px-4 text-[13px] font-semibold text-[#2F0A90] transition hover:bg-[#F7F7F7]"
                   onClick={() => setMenuOpen(false)}
                 >
@@ -295,8 +339,10 @@ export default function HeroNavbar() {
             GLP-1 INTELLIGENCE PLATFORM
           </p>
         </div>
-      </div>
-    </>
+          </motion.div>
+        </>
+      ) : null}
+    </AnimatePresence>
   );
 
   return mounted ? createPortal(

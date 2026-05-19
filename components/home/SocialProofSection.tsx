@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { FadeInView } from "@/components/motion/FadeInView";
+import { resolveFadeUpVariants, VIEWPORT_ONCE } from "@/lib/motion-variants";
+import { motion, useReducedMotion } from "framer-motion";
 import { testimonials, testimonialsIntro } from "@/data/home";
 
 const INTERVAL_MS = 7000;
@@ -17,6 +20,11 @@ const particleSpecs = [
 export default function SocialProofSection() {
   const [active, setActive] = useState(0);
   const len = testimonials.length;
+  const shouldReduceMotion = useReducedMotion();
+  const quoteVariants = useMemo(
+    () => resolveFadeUpVariants(shouldReduceMotion, 12, 0.7),
+    [shouldReduceMotion],
+  );
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -27,7 +35,7 @@ export default function SocialProofSection() {
 
   return (
     <section
-      className="relative isolate overflow-hidden bg-[#FFFFFF] px-6 py-24 sm:px-8 sm:py-32 lg:py-40"
+      className="relative isolate overflow-hidden border-t border-[rgba(15,23,42,0.06)] bg-[#FFFFFF] px-5 py-14 sm:px-6 sm:py-24 md:px-8 md:py-32 lg:py-40"
       aria-label="Member testimonials"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -49,28 +57,36 @@ export default function SocialProofSection() {
       </div>
 
       <div className="relative z-[1] mx-auto w-full max-w-[900px] text-center">
-        <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[rgba(109,40,217,0.75)] sm:text-[11px]">
-          Member voices
-        </p>
+        <FadeInView y={18}>
+          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[rgba(109,40,217,0.75)] sm:text-[11px]">
+            Member voices
+          </p>
 
-        <h2 className="mx-auto mt-9 max-w-[780px] font-serif text-[clamp(1.85rem,4.2vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[#0B1026]">
-          {testimonialsIntro}
-        </h2>
+          <h2 className="mx-auto mt-5 max-w-[780px] font-serif text-[clamp(1.85rem,4.2vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[#0B1026] sm:mt-9">
+            {testimonialsIntro}
+          </h2>
+        </FadeInView>
 
-        <div className="relative mx-auto mt-14 min-h-[220px] w-full max-w-[760px] sm:min-h-[200px] lg:mt-16">
+        <motion.div
+          className="relative mx-auto mt-8 min-h-[188px] w-full max-w-[760px] sm:mt-14 sm:min-h-[220px] lg:mt-16 lg:min-h-[200px]"
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+          variants={quoteVariants}
+        >
           <div
             className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[min(100%,340px)] w-[min(100%,720px)] -translate-x-1/2 -translate-y-1/2 rounded-[36px] border border-[rgba(139,92,246,0.1)] bg-[rgba(255,255,255,0.62)] shadow-[0_10px_40px_rgba(124,58,237,0.06),0_2px_10px_rgba(255,255,255,0.75)_inset] backdrop-blur-[18px]"
             aria-hidden
           />
 
-          <div className="relative min-h-[220px] sm:min-h-[200px]" aria-live="polite">
+          <div className="relative min-h-[196px] sm:min-h-[200px]" aria-live="polite">
             {testimonials.map((item, i) => (
               <div
                 key={item.name}
                 className={`flex flex-col items-center justify-center text-center transition-opacity duration-[650ms] ease-out motion-reduce:transition-none ${
                   i === active
-                    ? "relative z-10 min-h-[220px] w-full opacity-100 sm:min-h-[200px]"
-                    : "pointer-events-none absolute inset-0 z-0 min-h-[220px] opacity-0 sm:min-h-[200px]"
+                    ? "relative z-10 min-h-[196px] w-full opacity-100 sm:min-h-[200px]"
+                    : "pointer-events-none absolute inset-0 z-0 min-h-[196px] opacity-0 sm:min-h-[200px]"
                 }`}
                 aria-hidden={i !== active}
               >
@@ -80,7 +96,7 @@ export default function SocialProofSection() {
                   </p>
                 </blockquote>
 
-                <footer className="mx-auto mt-12 max-w-[520px]">
+                <footer className="mx-auto mt-6 max-w-[520px] sm:mt-12">
                   <p className="text-[14px] font-medium leading-snug tracking-[0.02em] text-[#667085] sm:text-[15px]">
                     — {item.name}
                   </p>
@@ -91,9 +107,10 @@ export default function SocialProofSection() {
               </div>
             ))}
           </div>
-        </div>
+        </motion.div>
 
-        <div className="mt-14 flex justify-center gap-2 sm:mt-16" role="group" aria-label="Testimonial slides">
+        <FadeInView y={12} delay={0.08}>
+        <div className="mt-8 flex justify-center gap-2 sm:mt-14 lg:mt-16" role="group" aria-label="Testimonial slides">
           {testimonials.map((_, i) => (
             <button
               key={i}
@@ -109,6 +126,7 @@ export default function SocialProofSection() {
             />
           ))}
         </div>
+        </FadeInView>
       </div>
     </section>
   );

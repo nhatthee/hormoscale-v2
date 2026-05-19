@@ -1,6 +1,8 @@
 "use client";
 
 import HeroNavbar from "@/components/home/HeroNavbar";
+import { primaryCtaClasses, secondaryCtaClasses } from "@/lib/cta-styles";
+import { cn } from "@/lib/utils";
 import {
   ArrowRight,
   Calculator,
@@ -328,31 +330,31 @@ export default function HeroSection() {
       </div>
       <HeroNavbar />
 
-      <div className="relative z-10 mx-auto mb-10 w-[calc(100%-24px)] max-w-[1480px] pt-[calc(72px+0.375rem)] sm:mb-12 md:mb-14 md:w-[calc(100%-48px)] md:pt-[calc(72px+0.875rem)] lg:mb-12 lg:pt-[calc(72px+1.5rem)] xl:pt-[calc(72px+2rem)]">
+      <div className="relative z-10 mx-auto mb-6 w-[calc(100%-24px)] max-w-[1480px] pt-[calc(72px+0.375rem)] sm:mb-12 md:mb-14 md:w-[calc(100%-48px)] md:pt-[calc(72px+0.875rem)] lg:mb-12 lg:pt-[calc(72px+1.5rem)] xl:pt-[calc(72px+2rem)]">
         <div className="overflow-x-visible overflow-y-visible">
-          <div className="px-6 py-6 lg:px-10 lg:py-8 xl:px-12">
-            <div className="grid grid-cols-1 items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,0.46fr)_minmax(0,0.54fr)] lg:items-stretch lg:gap-x-12 lg:gap-y-10 xl:gap-x-16">
+          <div className="px-5 py-4 sm:px-6 sm:py-6 lg:px-10 lg:py-8 xl:px-12">
+            <div className="grid grid-cols-1 items-start gap-x-6 gap-y-5 sm:gap-x-10 sm:gap-y-8 lg:grid-cols-[minmax(0,0.46fr)_minmax(0,0.54fr)] lg:items-stretch lg:gap-x-12 lg:gap-y-10 xl:gap-x-16">
               <div className="relative z-20 mx-auto flex w-full max-w-[640px] flex-col justify-start pt-0 lg:mx-0 lg:h-full">
                 <div className="relative z-10 flex min-h-0 flex-1 flex-col justify-start">
-                <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-[rgba(139,92,246,0.12)] bg-[rgba(124,58,237,0.04)] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.26em] text-[#7C3AED] sm:text-[11px]">
+                <div className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-[rgba(139,92,246,0.12)] bg-[rgba(124,58,237,0.04)] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.26em] text-[#7C3AED] sm:mb-6 sm:text-[11px]">
                   <Sparkles className="size-3.5 shrink-0 text-[#7C3AED]" strokeWidth={2} aria-hidden />
                   FREE GLP-1 INTELLIGENCE TOOLS
                 </div>
 
                 <h1
-                  className={`${heroSerif.className} mb-6 max-w-[660px] text-[38px] font-normal leading-[1.03] tracking-[-0.024em] text-[#0F172A] sm:mb-7 sm:text-[44px] md:text-[50px] lg:text-[48px] xl:text-[54px] 2xl:text-[58px]`}
+                  className={`${heroSerif.className} mb-4 max-w-[660px] text-[38px] font-normal leading-[1.03] tracking-[-0.024em] text-[#0F172A] sm:mb-7 sm:text-[44px] md:text-[50px] lg:text-[48px] xl:text-[54px] 2xl:text-[58px]`}
                 >
                   <span className="block font-normal">See what&apos;s ahead.</span>
                   <span className="mt-1 block font-normal text-[#7C3AED]">Track what matters.</span>
                   <span className="mt-1 block font-normal">Understand your progress.</span>
                 </h1>
 
-                <p className="mb-7 max-w-[620px] text-[16px] font-medium leading-[1.65] text-[#64748B] lg:text-[17px]">
+                <p className="mb-5 max-w-[620px] text-[16px] font-medium leading-[1.65] text-[#64748B] sm:mb-7 lg:text-[17px]">
                   Built from clinical trial data to help you project results and track progress with
                   confidence.
                 </p>
 
-                <div className="mb-8 grid grid-cols-2 gap-x-10 gap-y-5">
+                <div className="mb-5 grid grid-cols-2 gap-x-5 gap-y-3.5 sm:mb-8 sm:gap-x-10 sm:gap-y-5">
                   {featureItems.map(({ label, Icon }) => (
                     <div key={label} className="flex items-center gap-3">
                       <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-violet-100/80 bg-[rgba(124,58,237,0.07)] text-[#5B21B6] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]">
@@ -365,16 +367,16 @@ export default function HeroSection() {
                   ))}
                 </div>
 
-                <div className="mb-7 flex w-full max-w-[650px] flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-3.5">
+                <div className="mb-5 flex w-full max-w-[650px] flex-col gap-3 sm:mb-7 sm:flex-row sm:items-stretch sm:gap-3.5">
                   <a
                     href="#glp1-weight-projection"
-                    className="flex h-14 w-full items-center justify-center rounded-2xl bg-[#5B21B6] px-8 text-[15px] font-bold tracking-[-0.01em] text-white shadow-[0_20px_48px_rgba(91,33,182,0.32)] transition hover:-translate-y-0.5 hover:bg-[#6d28d9] hover:shadow-[0_24px_56px_rgba(91,33,182,0.38)] sm:min-h-14 sm:flex-1 lg:h-16 lg:text-base"
+                    className={cn(primaryCtaClasses, "w-full sm:flex-1")}
                   >
                     START FREE PROJECTION
                   </a>
                   <a
                     href="#sample-report"
-                    className="flex h-14 w-full items-center justify-center rounded-2xl border border-[#D9C6FF] bg-white/80 px-8 text-[15px] font-bold tracking-[-0.01em] text-[#5B21B6] shadow-[0_10px_30px_rgba(124,58,237,0.08)] backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_16px_40px_rgba(124,58,237,0.12)] sm:min-h-14 sm:flex-1 lg:h-16 lg:text-base"
+                    className={cn(secondaryCtaClasses, "w-full sm:flex-1")}
                   >
                     VIEW SAMPLE REPORT
                   </a>

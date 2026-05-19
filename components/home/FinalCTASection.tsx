@@ -1,4 +1,10 @@
+"use client";
+
+import { MotionPressable } from "@/components/motion/MotionPressable";
+import { resolveFadeUpVariants, staggerContainer, VIEWPORT_ONCE } from "@/lib/motion-variants";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { useMemo } from "react";
 
 const footerParticles = [
   { left: "12%", top: "22%", size: 3 },
@@ -10,8 +16,14 @@ const footerParticles = [
 ] as const;
 
 export default function FinalCTASection() {
+  const shouldReduceMotion = useReducedMotion();
+  const itemVariants = useMemo(
+    () => resolveFadeUpVariants(shouldReduceMotion, 18, 0.7),
+    [shouldReduceMotion],
+  );
+
   return (
-    <section className="relative overflow-hidden bg-[#1a1447] py-20 text-white">
+    <section className="relative isolate overflow-hidden border-t border-[rgba(15,23,42,0.06)] bg-[#1a1447] py-14 text-white sm:py-20">
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
           <div
           className="absolute inset-0"
@@ -45,23 +57,38 @@ export default function FinalCTASection() {
         ))}
       </div>
 
-      <div className="relative z-[2] mx-auto max-w-3xl px-6 text-center">
-        <h2 className="font-serif text-[42px] font-semibold tracking-[-0.04em] text-white">
-          Ready to take control of your journey?
-        </h2>
-
-        <p className="mt-5 text-[15px] font-medium leading-[1.65] text-white/82 sm:text-[16px]">
-          Start with our intelligent tools, built for clarity, designed for
-          results.
-        </p>
-
-        <a
-          href="#tools"
-          className="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-[13px] font-bold tracking-[-0.01em] text-[#24105f] shadow-[0_20px_60px_rgba(255,255,255,0.14)] transition hover:-translate-y-0.5 hover:bg-[#f8f6ff]"
+      <div className="relative z-[2] mx-auto max-w-3xl px-5 text-center sm:px-6">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
         >
-          Launch Calculator
-          <ArrowRight className="size-4" />
-        </a>
+          <motion.h2
+            variants={itemVariants}
+            className="font-serif text-[42px] font-semibold tracking-[-0.04em] text-white"
+          >
+            Ready to take control of your journey?
+          </motion.h2>
+
+          <motion.p
+            variants={itemVariants}
+            className="mt-5 text-[15px] font-medium leading-[1.65] text-white/82 sm:text-[16px]"
+          >
+            Start with our intelligent tools, built for clarity, designed for
+            results.
+          </motion.p>
+
+          <motion.div variants={itemVariants} className="mt-6 sm:mt-8">
+            <MotionPressable
+              href="#glp1-weight-projection"
+              className="inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-[13px] font-bold tracking-[-0.01em] text-[#24105f] shadow-[0_20px_60px_rgba(255,255,255,0.14)] transition hover:-translate-y-0.5 hover:bg-[#f8f6ff] motion-reduce:hover:translate-y-0"
+            >
+              START FREE PROJECTION
+              <ArrowRight className="size-4" />
+            </MotionPressable>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

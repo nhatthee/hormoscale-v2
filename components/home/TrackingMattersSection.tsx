@@ -1,5 +1,11 @@
+"use client";
+
+import { FadeInView } from "@/components/motion/FadeInView";
+import { resolveFadeUpVariants, staggerContainer, VIEWPORT_ONCE } from "@/lib/motion-variants";
+import { motion, useReducedMotion } from "framer-motion";
 import { Beaker, FlaskConical, Gauge, Sparkles } from "lucide-react";
 import { DM_Sans } from "next/font/google";
+import { useMemo } from "react";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -31,9 +37,15 @@ const trackingBenefits = [
 ];
 
 export default function TrackingMattersSection() {
+  const shouldReduceMotion = useReducedMotion();
+  const cardVariants = useMemo(
+    () => resolveFadeUpVariants(shouldReduceMotion, 18),
+    [shouldReduceMotion],
+  );
+
   return (
     <section
-      className={`${dmSans.className} relative isolate overflow-hidden border-t border-[rgba(15,23,42,0.06)] bg-[#F8FFFC] pb-20 pt-16 sm:pb-24 lg:pt-16`}
+      className={`${dmSans.className} relative isolate overflow-hidden border-t border-[rgba(15,23,42,0.06)] bg-[#F8FFFC] py-14 pb-6 sm:py-16 sm:pb-12 md:pb-20 lg:pt-16`}
     >
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,#FFFFFF_0%,#F8FFFC_35%,#F3FFF9_65%,#FFFFFF_100%)]" />
@@ -57,29 +69,36 @@ export default function TrackingMattersSection() {
         <div className="absolute inset-x-0 bottom-0 z-[2] h-20 bg-gradient-to-b from-transparent to-white" />
       </div>
 
-      <div className="relative z-10 mx-auto grid max-w-[1400px] gap-12 px-6 sm:gap-14 sm:px-8 lg:grid-cols-[0.85fr_1.65fr] lg:gap-16">
-        <div className="lg:pt-2">
+      <div className="relative z-10 mx-auto grid max-w-[1400px] gap-6 px-5 sm:gap-12 sm:px-6 lg:grid-cols-[0.85fr_1.65fr] lg:gap-16 lg:px-8">
+        <FadeInView y={18} className="lg:pt-2">
           <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[rgba(109,40,217,0.75)] sm:text-[11px]">
             Why Intelligent Tracking Matters
           </p>
 
-          <h2 className="mt-7 text-[34px] font-bold leading-[0.95] tracking-[-0.05em] text-[#0B1026] sm:text-[38px]">
+          <h2 className="mt-4 text-[34px] font-bold leading-[0.95] tracking-[-0.05em] text-[#0B1026] sm:mt-7 sm:text-[38px]">
             Data-driven decisions.
             <br />
             Better long-term results.
           </h2>
 
-          <p className="mt-7 max-w-[400px] text-[15.5px] font-medium leading-[1.75] text-[#4B5872] sm:text-[17px]">
+          <p className="mt-4 max-w-[400px] text-[15.5px] font-medium leading-[1.75] text-[#4B5872] sm:mt-7 sm:text-[17px]">
             Tracking your journey helps you stay ahead of plateaus, adjust with
             confidence, and achieve sustainable results.
           </p>
-        </div>
+        </FadeInView>
 
-        <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-7">
+        <motion.div
+          className="grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-7"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+        >
           {trackingBenefits.map((item) => (
-            <div
+            <motion.div
               key={item.title}
-              className="group relative rounded-[28px] border border-[rgba(16,185,129,0.12)] bg-[rgba(255,255,255,0.72)] p-6 shadow-[0_10px_40px_rgba(16,185,129,0.08),0_2px_10px_rgba(255,255,255,0.82)_inset] backdrop-blur-[18px] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[rgba(16,185,129,0.18)] hover:shadow-[0_16px_52px_rgba(16,185,129,0.1),0_2px_10px_rgba(255,255,255,0.88)_inset] motion-reduce:translate-y-0 motion-reduce:hover:translate-y-0"
+              variants={cardVariants}
+              className="group relative rounded-[28px] border border-[rgba(16,185,129,0.12)] bg-[rgba(255,255,255,0.72)] p-4 shadow-[0_10px_40px_rgba(16,185,129,0.08),0_2px_10px_rgba(255,255,255,0.82)_inset] backdrop-blur-[18px] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[rgba(16,185,129,0.18)] hover:shadow-[0_16px_52px_rgba(16,185,129,0.1),0_2px_10px_rgba(255,255,255,0.88)_inset] motion-reduce:translate-y-0 motion-reduce:hover:translate-y-0 sm:p-6"
             >
               <div
                 className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[rgba(52,211,153,0.35)] opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-100"
@@ -101,9 +120,9 @@ export default function TrackingMattersSection() {
               <p className="relative mt-3 text-[13px] font-medium leading-[1.6] text-[#59657A] sm:text-[14px]">
                 {item.text}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

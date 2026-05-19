@@ -1,0 +1,64 @@
+---
+description: LOCK — Do not modify Hormoscale marketing Home unless explicitly requested
+alwaysApply: true
+---
+
+# Hormoscale Home page — LOCKED
+
+The marketing Home (`app/page.tsx` and sections below) is **frozen**. Do not edit unless the user **explicitly** asks to change Home.
+
+## Locked sections (no edits)
+
+| Section | Primary files |
+|---------|----------------|
+| Hero | `components/home/HeroSection.tsx` |
+| Navbar | `components/home/HeroNavbar.tsx` (includes popup menu) |
+| Product cards | `components/home/ProductCardsSection.tsx` |
+| Sample report | `components/landing/SampleReportSection.tsx` |
+| Tracking | `components/home/TrackingMattersSection.tsx` |
+| Testimonials | `components/home/SocialProofSection.tsx` |
+| Bottom CTA | `components/home/FinalCTASection.tsx` |
+| Home shell | `app/page.tsx` — only `#top` anchor or minimal `href` updates when user approves |
+
+No separate site Footer component; bottom-of-page treatment lives in Final CTA.
+
+## Locked systems (do not change)
+
+- `lib/cta-styles.ts` — shared CTA classes
+- Navbar hide/show scroll behavior
+- Popup open/close animation (`POPUP_TRANSITION`, Framer panel)
+- Home/logo/top: `#top`, `#glp1-weight-projection`, tool anchors, smooth scroll
+- Section `isolate` / `overflow-hidden` background boundaries
+- Mobile spacing rhythm (responsive gutters/padding)
+- Motion polish (`lib/motion-variants.ts`, `FadeInView`, section stagger)
+- CTA conversion flow (anchor targets, labels)
+
+## Do NOT on Home
+
+- Redesign, reorder sections, or change layout/spacing/colors/gradients/typography/images
+- Change CTA button sizing or `primaryCtaClasses` / `secondaryCtaClasses`
+- Touch Navbar, Popup, ProductCards **visual** layout (carousel structure stays)
+- Change Footer/bottom CTA gradient atmosphere
+
+## Calculator phase — allowed work
+
+Build the calculator **outside** locked Home:
+
+- **Preferred route:** `app/tools/glp1-weight-projection/page.tsx` (and siblings under `app/tools/`)
+- **Also valid:** `app/calculator/`, `components/tools/`, `components/calculator/`
+- New shared logic: `lib/tools/`, hooks under `hooks/`
+
+### Only permitted Home touch
+
+- Update an `href` to point at a new tool route when the user explicitly requests it
+- Do **not** restyle the link or surrounding section
+
+## Anchor IDs (must remain unique)
+
+`top`, `glp1-weight-projection`, `plateau-risk-analysis`, `protein-macro-planner`, `sample-report`
+
+## Before calculator work
+
+1. Confirm Home build is stable (`npm run build`).
+2. Do not open locked Home files unless fixing an approved `href` only.
+3. Implement calculator UI only in new tool route files.

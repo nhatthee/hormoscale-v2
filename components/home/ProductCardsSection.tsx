@@ -1,5 +1,15 @@
 "use client";
 
+import { FadeInView } from "@/components/motion/FadeInView";
+import { MotionPressable } from "@/components/motion/MotionPressable";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import {
+  cardHoverTransition,
+  cardRevealVariants,
+  staggerContainer,
+  VIEWPORT_ONCE,
+} from "@/lib/motion-variants";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   BadgeCheck,
@@ -14,7 +24,7 @@ import {
 } from "lucide-react";
 import { DM_Sans } from "next/font/google";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -510,7 +520,7 @@ function FeaturedToolkitCard({
   return (
     <article
       id={card.anchorId}
-      className={`group/feat relative scroll-mt-28 ${carouselSlide ? "h-full min-h-[620px] lg:min-h-0" : ""}`}
+      className={`group/feat relative scroll-mt-28 ${carouselSlide ? "h-full min-h-[552px] sm:min-h-[620px] lg:min-h-0" : ""}`}
     >
       <div
         className="pointer-events-none absolute inset-0 -z-10 rounded-[38px] bg-[radial-gradient(ellipse_at_50%_85%,rgba(255,247,250,0.45),rgba(255,236,240,0.08),transparent_62%)] blur-2xl"
@@ -542,7 +552,7 @@ function FeaturedToolkitCard({
 
         <div
           className={`relative flex flex-col lg:min-h-[560px] lg:max-h-[640px] lg:flex-row lg:items-stretch ${
-            carouselSlide ? "h-full min-h-[620px] lg:min-h-0" : ""
+            carouselSlide ? "h-full min-h-[552px] sm:min-h-[620px] lg:min-h-0" : ""
           }`}
         >
           <div className="relative w-full lg:w-[58%] lg:flex-shrink-0 lg:self-stretch">
@@ -563,7 +573,7 @@ function FeaturedToolkitCard({
           <div
             className={`flex flex-1 flex-col justify-center border-t border-slate-200/70 lg:w-[42%] lg:border-l lg:border-t-0 lg:px-10 lg:py-12 ${
               carouselSlide
-                ? "px-6 pb-8 pt-6 sm:px-8 sm:pb-10 sm:pt-8"
+                ? "px-5 pb-7 pt-5 sm:px-8 sm:pb-10 sm:pt-8"
                 : "px-6 pb-8 pt-10 sm:px-8 sm:pb-10 sm:pt-11"
             }`}
           >
@@ -582,7 +592,7 @@ function FeaturedToolkitCard({
               {card.description}
             </p>
             <div className="mt-8 flex-1 lg:mt-10" aria-hidden />
-            <a
+            <MotionPressable
               href={`#${card.anchorId}`}
               className="group inline-flex h-14 w-full shrink-0 items-center justify-center gap-2 rounded-2xl border border-[rgba(124,58,237,0.10)] bg-[rgba(124,58,237,0.08)] text-base font-bold tracking-[-0.01em] text-[#4C1D95] shadow-none transition-all duration-300 ease-out hover:bg-[rgba(124,58,237,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgba(124,58,237,0.28)]"
             >
@@ -592,7 +602,7 @@ function FeaturedToolkitCard({
                 strokeWidth={2}
                 aria-hidden
               />
-            </a>
+            </MotionPressable>
           </div>
         </div>
       </div>
@@ -617,7 +627,7 @@ function HorizontalToolkitCard({
 
   const contentPanel = (
     <div
-      className={`flex flex-1 flex-col justify-center p-6 sm:p-8 lg:p-10 ${
+      className={`flex flex-1 flex-col justify-center p-5 sm:p-8 lg:p-10 ${
         imagePosition === "right"
           ? "order-2 border-t border-slate-200/70 lg:order-1 lg:border-t-0 lg:border-r"
           : "order-2 border-t border-slate-200/70 lg:order-2 lg:border-l lg:border-t-0"
@@ -638,7 +648,7 @@ function HorizontalToolkitCard({
         {card.description}
       </p>
       <div className="mt-8 flex-1 lg:mt-10" aria-hidden />
-      <a
+      <MotionPressable
         href={`#${card.anchorId}`}
         className="group inline-flex h-14 w-full shrink-0 items-center justify-center gap-2 rounded-2xl border border-[rgba(124,58,237,0.10)] bg-[rgba(124,58,237,0.08)] text-base font-bold tracking-[-0.01em] text-[#4C1D95] shadow-none transition-all duration-300 ease-out hover:bg-[rgba(124,58,237,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgba(124,58,237,0.28)]"
       >
@@ -648,7 +658,7 @@ function HorizontalToolkitCard({
           strokeWidth={2}
           aria-hidden
         />
-      </a>
+      </MotionPressable>
     </div>
   );
 
@@ -670,7 +680,7 @@ function HorizontalToolkitCard({
   return (
     <article
       id={card.anchorId}
-      className={`relative w-full scroll-mt-28 ${carouselSlide ? "h-full min-h-[620px] lg:min-h-0" : ""}`}
+      className={`relative w-full scroll-mt-28 ${carouselSlide ? "h-full min-h-[552px] sm:min-h-[620px] lg:min-h-0" : ""}`}
     >
       <div className={`${glassHorizontalCard} relative z-0 ${carouselSlide ? "h-full" : ""}`}>
         <div
@@ -680,7 +690,7 @@ function HorizontalToolkitCard({
         <div
           className={`relative lg:min-h-[560px] lg:max-h-[640px] lg:items-stretch ${
             carouselSlide
-              ? "flex h-full min-h-[620px] flex-col lg:min-h-0 lg:grid"
+              ? "flex h-full min-h-[552px] flex-col sm:min-h-[620px] lg:min-h-0 lg:grid"
               : "grid grid-cols-1"
           } ${
             imagePosition === "right"
@@ -713,6 +723,12 @@ function ProductCardsCarousel({
   const scrollRef = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
+  const shouldReduceMotion = useReducedMotion();
+  const cardVariants = useMemo(
+    () => cardRevealVariants(shouldReduceMotion),
+    [shouldReduceMotion],
+  );
 
   const updateActiveIndex = useCallback(() => {
     const container = scrollRef.current;
@@ -759,6 +775,22 @@ function ProductCardsCarousel({
     setActiveIndex(normalized);
   }, []);
 
+  useEffect(() => {
+    const toolAnchorIds = [featured.anchorId, supportA.anchorId, supportB.anchorId];
+
+    const syncCarouselFromHash = () => {
+      if (window.innerWidth >= 1024) return;
+      const id = window.location.hash.slice(1);
+      const index = toolAnchorIds.indexOf(id);
+      if (index === -1) return;
+      scrollToIndex(index);
+    };
+
+    syncCarouselFromHash();
+    window.addEventListener("hashchange", syncCarouselFromHash);
+    return () => window.removeEventListener("hashchange", syncCarouselFromHash);
+  }, [scrollToIndex, featured.anchorId, supportA.anchorId, supportB.anchorId]);
+
   const goToPrevious = () => scrollToIndex(activeIndex - 1);
   const goToNext = () => scrollToIndex(activeIndex + 1);
 
@@ -779,9 +811,13 @@ function ProductCardsCarousel({
 
   return (
     <div className="relative -mx-5 md:-mx-8 lg:mx-0">
-      <div
+      <motion.div
         ref={scrollRef}
-        className="flex snap-x snap-mandatory scroll-smooth gap-4 overflow-x-auto overscroll-x-contain px-[7vw] pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-5 sm:px-[14vw] md:px-[18vw] lg:flex-col lg:gap-14 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory scroll-smooth gap-3.5 overflow-x-auto overscroll-x-contain px-[6vw] pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-5 sm:px-[14vw] md:px-[18vw] lg:flex-col lg:gap-14 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT_ONCE}
       >
         {slides.map(({ key, content }, index) => (
           <div
@@ -789,16 +825,25 @@ function ProductCardsCarousel({
             ref={(node) => {
               slideRefs.current[index] = node;
             }}
-            className="w-[86vw] shrink-0 snap-center sm:w-[72vw] md:w-[64vw] lg:w-full lg:shrink"
+            className="w-[84vw] shrink-0 snap-center sm:w-[72vw] md:w-[64vw] lg:w-full lg:shrink"
           >
-            <div className="h-full min-h-[620px] rounded-[32px] shadow-[0_28px_80px_rgba(91,33,182,0.12)] lg:min-h-0 lg:shadow-none">
+            <motion.div
+              className="h-full min-h-[552px] rounded-[32px] shadow-[0_28px_80px_rgba(91,33,182,0.12)] sm:min-h-[620px] lg:min-h-0 lg:shadow-none"
+              variants={cardVariants}
+              whileHover={
+                isDesktop && !shouldReduceMotion
+                  ? { y: -4, scale: 1.005 }
+                  : undefined
+              }
+              transition={cardHoverTransition}
+            >
               {content}
-            </div>
+            </motion.div>
           </div>
         ))}
-      </div>
+      </motion.div>
 
-      <div className="mt-8 flex items-center justify-center gap-5 lg:hidden">
+      <div className="mt-5 flex items-center justify-center gap-4 sm:mt-8 sm:gap-5 lg:hidden">
         <button
           type="button"
           aria-label="Previous product card"
@@ -845,7 +890,7 @@ export default function ProductCardsSection() {
   return (
     <section
       id="tools"
-      className={`${dmSans.className} bi-toolkit-section relative isolate overflow-hidden scroll-mt-[88px] border-t border-[rgba(15,23,42,0.06)] bg-[#FFF8FB] px-5 pb-16 pt-16 md:px-8 lg:px-10 lg:pb-20 lg:pt-16`}
+      className={`${dmSans.className} bi-toolkit-section relative isolate overflow-hidden scroll-mt-[88px] border-t border-[rgba(15,23,42,0.06)] bg-[#FFF8FB] px-5 py-14 sm:px-6 md:px-8 md:py-16 lg:px-10 lg:pb-20 lg:pt-16`}
     >
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(255,241,246,0.92),transparent_34%),radial-gradient(circle_at_82%_30%,rgba(255,248,251,0.88),transparent_38%),radial-gradient(circle_at_50%_78%,rgba(253,242,248,0.85),transparent_42%),linear-gradient(180deg,#FFFFFF_0%,#FFF8FB_38%,#FFF4F8_72%,#FFFFFF_100%)]" />
@@ -861,20 +906,20 @@ export default function ProductCardsSection() {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1400px]">
-        <div id="sample-report" className="scroll-mt-28" aria-hidden="true" />
         <ProductCardsCarousel featured={featured} supportA={supportA} supportB={supportB} />
 
+        <FadeInView y={18}>
         <div
-          className="relative mt-12 rounded-2xl border border-[rgba(139,92,246,0.12)] bg-[rgba(255,255,255,0.76)] py-8 shadow-[0_10px_40px_rgba(124,58,237,0.07),0_2px_10px_rgba(255,255,255,0.75)_inset] backdrop-blur-[18px] md:mt-14 md:py-9 lg:mt-16 lg:py-10"
+          className="relative mt-6 rounded-2xl border border-[rgba(139,92,246,0.12)] bg-[rgba(255,255,255,0.76)] py-5 shadow-[0_10px_40px_rgba(124,58,237,0.07),0_2px_10px_rgba(255,255,255,0.75)_inset] backdrop-blur-[18px] sm:mt-12 sm:py-7 md:mt-14 md:py-8 lg:mt-16 lg:py-9"
           aria-label="Trust and quality indicators"
         >
-          <div className="mx-auto flex max-w-[1200px] flex-col divide-y divide-slate-200/70 md:flex-row md:divide-x md:divide-y-0 md:px-4">
+          <div className="mx-auto flex max-w-[1080px] flex-col divide-y divide-slate-200/70 md:flex-row md:divide-x md:divide-y-0 md:px-2 lg:px-3">
             {trustItems.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="group flex flex-1 items-start gap-4 px-4 py-5 transition-colors duration-300 ease-out first:pt-0 last:pb-0 hover:bg-slate-50/60 md:px-6 md:py-0 md:first:pl-0 md:last:pr-0"
+                  className="group flex flex-1 items-start gap-2.5 px-3 py-4 transition-colors duration-300 ease-out first:pt-0 last:pb-0 hover:bg-slate-50/60 sm:gap-3 sm:px-4 sm:py-5 md:px-4 md:py-0 md:first:pl-0 md:last:pr-0"
                 >
                   <div
                     className="grid size-12 shrink-0 place-items-center rounded-2xl border border-slate-200/70 bg-[rgba(255,255,255,0.75)] text-[#5B21B6] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] transition-[box-shadow,background-color] duration-300 group-hover:border-[rgba(124,58,237,0.12)] group-hover:bg-[rgba(124,58,237,0.05)]"
@@ -893,6 +938,7 @@ export default function ProductCardsSection() {
             })}
           </div>
         </div>
+        </FadeInView>
       </div>
     </section>
   );
