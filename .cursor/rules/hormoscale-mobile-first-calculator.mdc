@@ -1,0 +1,54 @@
+---
+description: Mobile-first UX for calculator and product UI (not desktop-shrink)
+globs: app/calculator/**,components/calculator/**,app/tools/**,components/tools/**,lib/tools/**,hooks/**
+alwaysApply: false
+---
+
+# Hormoscale — Mobile-first calculator & product UI
+
+Hormoscale calculator/product surfaces are **mobile-first**. Design order:
+
+**mobile → tablet → desktop expansion**
+
+Never desktop-first with responsive shrink.
+
+## Target feel
+
+Premium health / biotech mobile app (Apple Health, Levels, Oura) — **not** enterprise admin, dense SaaS panels, or desktop analytics dashboards.
+
+## Mobile priorities (in order)
+
+1. Navigation clarity
+2. Information hierarchy
+3. Card readability
+4. Thumb reach (min ~44px targets, bottom-safe actions)
+5. Vertical scroll flow (stacked sections, no horizontal-only critical UI)
+6. Progressive disclosure (summary first, details on demand)
+7. Smooth transitions (respect `prefers-reduced-motion`)
+8. Reduced visual overload (short copy, scannable rows, one idea per card)
+
+## Layout & components
+
+- Default layout: **single column**, inputs → navigation → content.
+- Use **scrollable pill/segment nav** for tabs on `< lg`; expand to horizontal tabs on desktop — do not hide tabs off-screen on mobile.
+- Cards: generous padding, clear headings, USA units visible (lbs, ft/in) without horizontal cramming.
+- Desktop **extends** mobile structure (wider grids, side-by-side where helpful) — it does not invent a different information architecture.
+
+## Avoid on mobile
+
+- Multi-row tab wraps that clip or hide tabs
+- Tables or charts as the only way to access key info
+- Tiny tap targets, icon-only nav without labels
+- Dense paragraph blocks; legal-wall styling
+- Sticky elements that cover primary CTAs or bottom nav
+
+## Homepage
+
+Marketing home (`components/home/`, `app/page.tsx`) is governed by `hormoscale-home-lock.mdc` — do not apply calculator mobile-first refactors there unless explicitly requested.
+
+## Before shipping calculator UI
+
+- [ ] All primary flows usable one-handed on a ~390px viewport
+- [ ] No clipped or unreachable navigation
+- [ ] Active state obvious; disabled states labeled (e.g. “Soon”)
+- [ ] `npm run build` passes

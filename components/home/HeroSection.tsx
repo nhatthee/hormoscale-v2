@@ -369,7 +369,7 @@ export default function HeroSection() {
 
                 <div className="mb-5 flex w-full max-w-[650px] flex-col gap-3 sm:mb-7 sm:flex-row sm:items-stretch sm:gap-3.5">
                   <a
-                    href="#glp1-weight-projection"
+                    href="/calculator"
                     className={cn(primaryCtaClasses, "w-full sm:flex-1")}
                   >
                     START FREE PROJECTION

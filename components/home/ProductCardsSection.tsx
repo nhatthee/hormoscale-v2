@@ -41,6 +41,7 @@ type ProductCard = {
   description: string;
   image: string;
   anchorId: string;
+  calculatorHref?: string;
 };
 
 const products: ProductCard[] = [
@@ -54,6 +55,7 @@ const products: ProductCard[] = [
       "AI models your weight loss trajectory based on your biology, dosage plan, and adherence factors.",
     image: "/images/product-projection.png",
     anchorId: "glp1-weight-projection",
+    calculatorHref: "/calculator",
   },
   {
     number: "02",
@@ -593,7 +595,7 @@ function FeaturedToolkitCard({
             </p>
             <div className="mt-8 flex-1 lg:mt-10" aria-hidden />
             <MotionPressable
-              href={`#${card.anchorId}`}
+              href={card.calculatorHref ?? `#${card.anchorId}`}
               className="group inline-flex h-14 w-full shrink-0 items-center justify-center gap-2 rounded-2xl border border-[rgba(124,58,237,0.10)] bg-[rgba(124,58,237,0.08)] text-base font-bold tracking-[-0.01em] text-[#4C1D95] shadow-none transition-all duration-300 ease-out hover:bg-[rgba(124,58,237,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgba(124,58,237,0.28)]"
             >
               Launch Calculator
@@ -649,7 +651,7 @@ function HorizontalToolkitCard({
       </p>
       <div className="mt-8 flex-1 lg:mt-10" aria-hidden />
       <MotionPressable
-        href={`#${card.anchorId}`}
+        href={card.calculatorHref ?? `#${card.anchorId}`}
         className="group inline-flex h-14 w-full shrink-0 items-center justify-center gap-2 rounded-2xl border border-[rgba(124,58,237,0.10)] bg-[rgba(124,58,237,0.08)] text-base font-bold tracking-[-0.01em] text-[#4C1D95] shadow-none transition-all duration-300 ease-out hover:bg-[rgba(124,58,237,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgba(124,58,237,0.28)]"
       >
         Launch Calculator

@@ -1,11 +1,11 @@
-import GLP1WeightProjectionCalculator from "@/components/GLP1WeightProjectionCalculator";
+import GLP1WeightProjectionCalculator from "@/components/calculator/GLP1WeightProjectionCalculator";
 import CalculatorHubShell from "@/components/calculator/CalculatorHubShell";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "GLP-1 Weight Projection | Hormoscale Calculator Hub",
+  title: "Calculator Hub | Hormoscale",
   description:
-    "Generate a personalized 12-month GLP-1 weight projection with clinically-inspired modeling. Educational only — not medical advice.",
+    "One intelligent engine for GLP-1 weight projections, milestones, and clinical-style reports. Educational only — not medical advice.",
 };
 
 export default function CalculatorPage() {

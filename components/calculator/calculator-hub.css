@@ -1,0 +1,98 @@
+@keyframes hub-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hub-milestone-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 2px 14px rgba(99, 102, 241, 0.1),
+      0 0 0 0 rgba(99, 102, 241, 0);
+  }
+  50% {
+    box-shadow:
+      0 4px 20px rgba(99, 102, 241, 0.16),
+      0 0 0 3px rgba(199, 210, 254, 0.35);
+  }
+}
+
+@keyframes hub-marker-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    r: 5;
+  }
+  50% {
+    opacity: 0.92;
+    r: 6;
+  }
+}
+
+.hub-reveal {
+  animation: hub-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hub-reveal-stagger {
+  animation: hub-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--hub-stagger, 0) * 55ms);
+}
+
+.hub-milestone-highlight {
+  animation: hub-milestone-glow 3.5s ease-in-out infinite;
+}
+
+.hub-chart-marker-pulse {
+  animation: hub-marker-pulse 2.8s ease-in-out infinite;
+}
+
+.hub-chart-maintenance-zone {
+  animation: hub-maintenance-zone-breathe 5s ease-in-out infinite;
+}
+
+@keyframes hub-maintenance-zone-breathe {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Workspace tab strip — horizontal scroll without visible scrollbar */
+.hub-tab-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hub-tab-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.hub-tab-pill {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-reveal,
+  .hub-reveal-stagger {
+    animation: none;
+  }
+
+  .hub-milestone-highlight,
+  .hub-chart-marker-pulse,
+  .hub-chart-maintenance-zone {
+    animation: none;
+  }
+
+  .hub-tab-scroll {
+    scroll-behavior: auto;
+  }
+}
